@@ -329,6 +329,42 @@ body {
 
     /* Друк щоденника */
 
+    /* Опитування про піцу (розділ 11) */
+    .pz-poll { background: #fff; border: 2px solid var(--border-accent); border-radius: var(--radius-md); padding: 18px 18px 16px; margin: 18px 0 20px; }
+    .pz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pz-title { font-weight: 900; font-size: 1.1rem; color: var(--petrol); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .pz-total { font-weight: 800; font-size: 0.9rem; color: var(--text-muted); background: var(--sky-soft); padding: 4px 12px; border-radius: 20px; }
+    .pz-rows { display: flex; flex-direction: column; gap: 8px; }
+    .pz-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 12px; transition: background 0.2s; }
+    .pz-row:hover { background: #fffaf6; }
+    .pz-row.leader { background: #fff6ec; }
+    .pz-name { font-weight: 800; font-size: 0.95rem; color: var(--petrol); display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .pz-name span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pz-del { border: 0; background: none; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; padding: 2px 4px; border-radius: 6px; }
+    .pz-del:hover { color: var(--coral); background: #fdf2f2; }
+    .pz-track { position: relative; height: 26px; display: flex; align-items: center; gap: 8px; }
+    .pz-bar { height: 22px; border-radius: 0 6px 6px 0; background: #f4b48f; transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1); min-width: 0; }
+    .pz-row.leader .pz-bar { background: var(--clay); }
+    .pz-track::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #e5d9cc; border-radius: 1px; }
+    .pz-val { font-weight: 900; font-size: 0.95rem; color: var(--petrol); white-space: nowrap; }
+    .pz-ctrl { display: flex; align-items: center; gap: 6px; }
+    .pz-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border); background: #fff; font: 900 1.2rem/1 'Plus Jakarta Sans', sans-serif; color: var(--petrol); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s; touch-action: manipulation; }
+    .pz-btn.plus { border-color: var(--green); color: #fff; background: var(--green); }
+    .pz-btn.plus:hover { transform: scale(1.1); box-shadow: 0 4px 10px rgba(106, 153, 78, 0.35); }
+    .pz-btn.minus:hover:not(:disabled) { border-color: var(--coral); color: var(--coral); }
+    .pz-btn:disabled { opacity: 0.35; cursor: default; }
+    .pz-summary { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: linear-gradient(120deg, var(--sun-soft), #fff3ee); font-weight: 800; color: var(--petrol); text-align: center; }
+    .pz-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .pz-add { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+    .pz-add .form-input { margin-top: 0; flex: 1; }
+    .pz-add .btn { white-space: nowrap; }
+    @media (max-width: 600px) {
+      .pz-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name ctrl" "track track"; row-gap: 4px; }
+      .pz-name { grid-area: name; } .pz-ctrl { grid-area: ctrl; } .pz-track { grid-area: track; }
+      .pz-add { min-width: 100%; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pz-bar { transition: none; } }
+
     /* Стрілочки для стрічок розділів */
     .hscroll { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
     .hscroll > .chapter-nav-wrapper, .hscroll > .quiz-nav-wrapper { flex: 1; min-width: 0; margin-bottom: 0; position: relative; scroll-behavior: smooth; padding-top: 4px; }
@@ -751,7 +787,8 @@ body {
         <button class="ch-btn" onclick="switchChapter('ch8')">8 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch9')">9 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch10')">10 розділ</button>
-        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">11–23 розділи ⏳</button>
+        <button class="ch-btn" onclick="switchChapter('ch11')">11 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">12–23 розділи ⏳</button>
       </div>
 
       <!-- ВМІСТ 1 РОЗДІЛУ -->
@@ -1180,10 +1217,57 @@ body {
         </div>
       </div>
 
+      <!-- ВМІСТ 11 РОЗДІЛУ -->
+      <div id="ch11" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--sky-soft); color:var(--blue-dark); border-color:#cfe8f5;">Розділ 11 • стор. 69–77</span>
+            <h3 class="ch-title">Відповідальний Міша і піца для всього гурту</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">🍕</div>
+            <div class="task-body">
+              <h4>Дослідження: Улюблена піца нашого класу</h4>
+              <p>Барабанщик <strong>Міша</strong> — дуже відповідальний хлопець. Він створив чат, розпитав усіх, хто яку піцу хоче, не забув про вегетаріанців, зібрав гроші на картку, замовив піцу і сам її забрав.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">📋 Стань таким же організатором, як Міша! Проведи опитування серед однокласників: яка піца в них улюблена?</p>
+              <p style="margin-top: 6px;">За кожного, хто проголосував, натискай <strong>«+»</strong> біля його піци — діаграма намалюється сама. Якщо хтось назвав піцу, якої немає у списку, додай її внизу.</p>
+              <p style="margin-top: 6px;">📝 А потім <strong>перемалюй діаграму в паперовий читацький щоденник</strong> і напиши, яка піца перемогла.</p>
+            </div>
+          </div>
+
+          <div class="pz-poll" id="pizzaPoll">
+            <div class="pz-head">
+              <div class="pz-title">🍕 Улюблена піца класу</div>
+              <div class="pz-total" id="pizzaTotal">Проголосували: 0</div>
+            </div>
+            <div class="pz-rows" id="pizzaRows" role="list"></div>
+            <div class="pz-summary" id="pizzaSummary" aria-live="polite"></div>
+            <div class="pz-tools">
+              <form class="pz-add" id="pizzaAddForm" autocomplete="off">
+                <input type="text" class="form-input" id="pizzaNewName" maxlength="30" placeholder="Інша піца, напр.: «Барбекю»">
+                <button type="submit" class="btn btn-primary">➕ Додати піцу</button>
+              </form>
+              <button type="button" class="btn" id="pizzaReset" style="color: var(--coral);">🔄 Нове опитування</button>
+            </div>
+          </div>
+
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 11 розділу:</div>
+            <div class="mood-emojis">
+              <button class="ch-mood-btn" data-mood-target="ch11_mood" data-mood-text="🍕 Захотілося піци!">🍕</button>
+              <button class="ch-mood-btn" data-mood-target="ch11_mood" data-mood-text="🥁 Міша — справжній організатор!">🥁</button>
+              <button class="ch-mood-btn" data-mood-target="ch11_mood" data-mood-text="🔥 Чекаю на пісню «Палай і гори»">🔥</button>
+              <button class="ch-mood-btn" data-mood-target="ch11_mood" data-mood-text="🥧 Бабусині пиріжки — топ!">🥧</button>
+            </div>
+            <div class="mood-status" id="ch11_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
       <div id="ch_soon" class="chapter-content">
         <div class="card" style="text-align: center; padding: 40px 20px;">
           <div style="font-size: 3rem; margin-bottom: 10px;">📖</div>
-          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (11–23)</h3>
+          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (12–23)</h3>
           <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
             Ми відкриваємо нові завдання поступово на кожній зустрічі читацького клубу. Читайте далі разом із нами!
           </p>
@@ -1235,6 +1319,10 @@ body {
             <div class="entry-card">
               <h5>🍀 Мій талісман (Розділ 10):</h5>
               <div class="entry-text" id="diary_ch10"><span class="entry-empty">Твій талісман з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🍕 Улюблена піца класу (Розділ 11):</h5>
+              <div class="entry-text" id="diary_ch11"><span class="entry-empty">Результати опитування з'являться тут після голосування у "Маршруті"...</span></div>
             </div>
             <div class="entry-card">
               <h5>✨ Мої ідеї та роздуми про книгу:</h5>
@@ -1519,11 +1607,12 @@ body {
     let diaryData = {
       ch1_dislike: '', friend_sasha: '', friend_misha: '', friend_andryukha: '', friend_danko: '',
       ch3_sacrifice: '', general_review: '', band_name: '', cheer_slogan: '', student_name: '',
-      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '',
+      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '', ch11_mood: '',
       ch5_reflection: '', ch6_reflection: '', ch7_reflection: '', ch8_reflection: '',
       ch8_song_happy: '', ch8_why_happy: '', ch8_song_dance: '', ch8_why_dance: '', ch8_song_dedicate: '', ch8_why_dedicate: '',
       ch9_comic_title: '', ch9_s1: '', ch9_f1: '', ch9_s2: '', ch9_f2: '', ch9_s3: '', ch9_f3: '', ch9_s4: '', ch9_f4: '',
       ch10_tal_emoji: '', ch10_tal_name: '', ch10_tal_power: '', ch10_tal_help: '',
+      ch11_pizza: null,
       quiz_unlocked: 1, poll_choice: ''
     };
     const DIARY_DEFAULTS = Object.assign({}, diaryData);
@@ -1695,6 +1784,98 @@ body {
       document.querySelectorAll('.tal-emoji-btn').forEach(b => b.classList.toggle('selected', b.dataset.talEmoji === diaryData.ch10_tal_emoji));
     }
 
+    // ===== Опитування «Улюблена піца класу» (розділ 11) =====
+    const PIZZA_DEFAULTS = [
+      { id: 'margarita', emoji: '🍅', name: 'Маргарита' }, { id: 'pepperoni', emoji: '🍕', name: 'Пепероні' },
+      { id: 'cheese', emoji: '🧀', name: 'Чотири сири' }, { id: 'hawaii', emoji: '🍍', name: 'Гавайська' },
+      { id: 'veggie', emoji: '🥦', name: 'Вегетаріанська' }, { id: 'mushroom', emoji: '🍄', name: 'Грибна' }
+    ];
+    function votesWord(n) {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return 'голос';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'голоси';
+      return 'голосів';
+    }
+    function getPizzaList() {
+      if (!Array.isArray(diaryData.ch11_pizza)) diaryData.ch11_pizza = PIZZA_DEFAULTS.map(p => ({ ...p, votes: 0 }));
+      return diaryData.ch11_pizza;
+    }
+    function pizzaLeaders(list) {
+      const max = Math.max(0, ...list.map(p => p.votes));
+      return { max, leaders: max > 0 ? list.filter(p => p.votes === max) : [] };
+    }
+    function pizzaSummaryText(list) {
+      const total = list.reduce((a, p) => a + p.votes, 0);
+      const { max, leaders } = pizzaLeaders(list);
+      if (!total) return 'Ще ніхто не проголосував — починай опитування! 📋';
+      if (leaders.length === 1) return `👑 Улюблена піца класу: ${leaders[0].emoji} ${leaders[0].name} — ${max} ${votesWord(max)} з ${total}`;
+      return `🤝 Нічия! ${leaders.map(p => p.emoji + ' ' + p.name).join(' і ')} — по ${max} ${votesWord(max)}`;
+    }
+    function savePizza() { syncData('ch11_pizza', getPizzaList()); renderPizzaPoll(); }
+    function renderPizzaPoll() {
+      const rowsEl = document.getElementById('pizzaRows'); if (!rowsEl) return;
+      const list = getPizzaList();
+      const total = list.reduce((a, p) => a + p.votes, 0);
+      const { max, leaders } = pizzaLeaders(list);
+      rowsEl.innerHTML = '';
+      list.forEach((p, i) => {
+        const row = document.createElement('div');
+        row.className = 'pz-row' + (leaders.includes(p) ? ' leader' : ''); row.setAttribute('role', 'listitem');
+        const name = document.createElement('div'); name.className = 'pz-name';
+        const label = document.createElement('span'); label.className = 'n'; label.textContent = `${p.emoji} ${p.name}`;
+        name.appendChild(label);
+        if (leaders.includes(p)) { const crown = document.createElement('span'); crown.textContent = '👑'; crown.title = 'Лідер опитування'; name.appendChild(crown); }
+        if (p.custom) {
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'pz-del'; del.textContent = '✖';
+          del.setAttribute('aria-label', `Прибрати піцу ${p.name}`);
+          del.addEventListener('click', () => { list.splice(i, 1); savePizza(); });
+          name.appendChild(del);
+        }
+        const track = document.createElement('div'); track.className = 'pz-track';
+        const bar = document.createElement('div'); bar.className = 'pz-bar';
+        bar.style.width = p.votes ? `max(6px, calc(${(p.votes / max).toFixed(4)} * (100% - 44px)))` : '0';
+        const val = document.createElement('span'); val.className = 'pz-val'; val.textContent = p.votes;
+        track.title = `${p.name}: ${p.votes} ${votesWord(p.votes)}${total ? ` (${Math.round(p.votes / total * 100)}%)` : ''}`;
+        track.append(bar, val);
+        const ctrl = document.createElement('div'); ctrl.className = 'pz-ctrl';
+        const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'pz-btn minus'; minus.textContent = '−';
+        minus.disabled = p.votes === 0; minus.setAttribute('aria-label', `Мінус голос за ${p.name}`);
+        minus.addEventListener('click', () => { if (p.votes > 0) { p.votes--; savePizza(); } });
+        const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'pz-btn plus'; plus.textContent = '+';
+        plus.setAttribute('aria-label', `Плюс голос за ${p.name}`);
+        plus.addEventListener('click', () => { p.votes++; savePizza(); });
+        ctrl.append(minus, plus);
+        row.append(name, track, ctrl);
+        rowsEl.appendChild(row);
+      });
+      document.getElementById('pizzaTotal').textContent = `Проголосували: ${total}`;
+      document.getElementById('pizzaSummary').textContent = pizzaSummaryText(list);
+    }
+    function initPizzaPoll() {
+      const form = document.getElementById('pizzaAddForm'); if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('pizzaNewName');
+        const name = input.value.trim(); if (!name) { input.focus(); return; }
+        const list = getPizzaList();
+        if (list.some(p => p.name.toLowerCase() === name.toLowerCase())) { showToast('Така піца вже є у списку 🍕'); return; }
+        list.push({ id: 'custom_' + Date.now(), emoji: '🍕', name, votes: 0, custom: true });
+        input.value = ''; savePizza();
+      });
+      const reset = document.getElementById('pizzaReset');
+      let armed = null;
+      reset.addEventListener('click', () => {
+        if (!armed) {
+          reset.textContent = '⚠️ Точно обнулити голоси?';
+          armed = setTimeout(() => { armed = null; reset.textContent = '🔄 Нове опитування'; }, 3000);
+          return;
+        }
+        clearTimeout(armed); armed = null; reset.textContent = '🔄 Нове опитування';
+        getPizzaList().forEach(p => { p.votes = 0; }); savePizza();
+      });
+      renderPizzaPoll();
+    }
+
     function syncData(key, value) {
       diaryData[key] = value;
       Object.entries(FIELD_MAP).forEach(([id, k]) => {
@@ -1748,6 +1929,15 @@ body {
         d10.innerHTML = parts.length > 0 ? parts.join('<br>') : '<span class="entry-empty">Твій талісман з\'явиться тут після заповнення у "Маршруті"...</span>';
       }
       renderTalismanPreview();
+
+      const d11 = document.getElementById('diary_ch11');
+      if (d11) {
+        const list = Array.isArray(diaryData.ch11_pizza) ? diaryData.ch11_pizza : [];
+        const voted = list.filter(p => p.votes > 0).sort((a, b) => b.votes - a.votes);
+        d11.innerHTML = voted.length
+          ? `<strong>${escapeHtml(pizzaSummaryText(list))}</strong><br>` + voted.map(p => `${escapeHtml(p.emoji + ' ' + p.name)}: ${p.votes}`).join(' • ')
+          : '<span class="entry-empty">Результати опитування з\'являться тут після голосування у "Маршруті"...</span>';
+      }
 
       const dt = document.getElementById('diary_thoughts');
       if (dt) {
@@ -2283,6 +2473,10 @@ ${[1, 2, 3, 4].map(i => `- Кадр ${i}${i === 4 ? ' (фінал)' : ''}: ${dia
 - Як допомагає: ${diaryData.ch10_tal_help || 'Не заповнено'}
 Настрій: ${diaryData.ch10_mood || 'Не відзначено'}
 
+[РОЗДІЛ 11. УЛЮБЛЕНА ПІЦА КЛАСУ]
+${(() => { const l = Array.isArray(diaryData.ch11_pizza) ? diaryData.ch11_pizza : []; const v = l.filter(p => p.votes > 0).sort((a, b) => b.votes - a.votes); return v.length ? pizzaSummaryText(l) + '\n' + v.map(p => `- ${p.name}: ${p.votes} ${votesWord(p.votes)}`).join('\n') : 'Опитування ще не проведено'; })()}
+Настрій: ${diaryData.ch11_mood || 'Не відзначено'}
+
 [МОЇ ДУМКИ ТА ТВОРЧІСТЬ]
 - Головна думка: ${diaryData.general_review || 'Не заповнено'}
 - Назва для рок-гурту: ${diaryData.band_name || 'Не заповнено'}
@@ -2381,7 +2575,7 @@ ${EXPORT_MARKER}${payload}
 
     function applyStateToUI() {
       Object.entries(FIELD_MAP).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = diaryData[key] || ''; });
-      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood'].forEach(key => {
+      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood', 'ch11_mood'].forEach(key => {
         const statusEl = document.getElementById(key); if (statusEl) statusEl.textContent = diaryData[key] || 'Обери настрій смайликом ☝️';
         document.querySelectorAll(`.ch-mood-btn[data-mood-target="${key}"]`).forEach(b => {
           b.classList.toggle('active-mood', !!diaryData[key] && b.dataset.moodText === diaryData[key]);
@@ -2429,7 +2623,7 @@ ${EXPORT_MARKER}${payload}
         card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDictCard(card); } });
       });
 
-      initScrollArrows(); checkStorage(); initFretboardAndStamps(); loadSavedData(); applyStateToUI(); renderSortGame(); renderCustomWords(); renderDilemma();
+      initScrollArrows(); checkStorage(); initFretboardAndStamps(); loadSavedData(); applyStateToUI(); renderSortGame(); renderCustomWords(); renderDilemma(); initPizzaPoll();
     });
 
 (() => {
