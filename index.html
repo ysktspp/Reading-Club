@@ -329,6 +329,19 @@ body {
 
     /* Друк щоденника */
 
+    /* Стрілочки для стрічок розділів */
+    .hscroll { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .hscroll > .chapter-nav-wrapper, .hscroll > .quiz-nav-wrapper { flex: 1; min-width: 0; margin-bottom: 0; position: relative; scroll-behavior: smooth; padding-top: 4px; }
+    .hscroll-arrow { flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--sky, #8ecae6); background: #fff; color: var(--petrol); font: 900 1.6rem/1 'Plus Jakarta Sans', sans-serif; cursor: pointer; display: none; align-items: center; justify-content: center; padding-bottom: 4px; box-shadow: 0 4px 12px rgba(38, 70, 83, 0.12); transition: all 0.2s; margin-top: -10px; }
+    .hscroll.scrollable .hscroll-arrow { display: inline-flex; }
+    .hscroll-arrow:hover:not(:disabled) { background: var(--blue, #3a86c8); border-color: var(--blue, #3a86c8); color: #fff; transform: scale(1.06); }
+    .hscroll-arrow:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+    .hscroll.scrollable > .chapter-nav-wrapper, .hscroll.scrollable > .quiz-nav-wrapper { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%); padding-left: 6px; padding-right: 6px; }
+    .hscroll.scrollable.at-start > .chapter-nav-wrapper, .hscroll.scrollable.at-start > .quiz-nav-wrapper { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent 100%); }
+    .hscroll.scrollable.at-end > .chapter-nav-wrapper, .hscroll.scrollable.at-end > .quiz-nav-wrapper { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px); mask-image: linear-gradient(90deg, transparent 0, #000 22px); }
+    @media (max-width: 600px) { .hscroll { gap: 4px; } .hscroll-arrow { width: 34px; height: 34px; font-size: 1.35rem; } }
+    @media print { .hscroll-arrow { display: none !important; } }
+
     /* ================= АКВАРЕЛЬНИЙ ВІЗУАЛ ================= */
     :root {
       --sky: #8ecae6; --sky-soft: #eaf6fc; --blue: #3a86c8; --blue-dark: #1d5f99;
@@ -1626,7 +1639,52 @@ body {
       const target = document.getElementById(chId);
       if (target) target.classList.add('active');
       const btn = document.querySelector(`.ch-btn[onclick="switchChapter('${chId}')"]`);
-      if (btn) btn.classList.add('active');
+      if (btn) { btn.classList.add('active'); centerInStrip(btn); }
+    }
+
+    // ===== Стрічки з номерами розділів: стрілочки ‹ › =====
+    function centerInStrip(btn) {
+      const strip = btn.closest('.chapter-nav-wrapper, .quiz-nav-wrapper'); if (!strip) return;
+      const left = btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2;
+      strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
+
+    function initScrollArrows() {
+      document.querySelectorAll('.chapter-nav-wrapper, .quiz-nav-wrapper').forEach(strip => {
+        if (strip.parentElement.classList.contains('hscroll')) return;
+        const wrap = document.createElement('div'); wrap.className = 'hscroll';
+        strip.parentNode.insertBefore(wrap, strip);
+        const mk = (dir) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'hscroll-arrow ' + dir;
+          b.setAttribute('aria-label', dir === 'prev' ? 'Попередні розділи' : 'Наступні розділи');
+          b.textContent = dir === 'prev' ? '‹' : '›';
+          b.addEventListener('click', () => strip.scrollBy({ left: (dir === 'prev' ? -1 : 1) * strip.clientWidth * 0.7, behavior: 'smooth' }));
+          return b;
+        };
+        const prev = mk('prev'), next = mk('next');
+        wrap.append(prev, strip, next);
+        const update = () => {
+          const max = strip.scrollWidth - strip.clientWidth;
+          const scrollable = max > 4;
+          wrap.classList.toggle('scrollable', scrollable);
+          prev.disabled = !scrollable || strip.scrollLeft <= 4;
+          next.disabled = !scrollable || strip.scrollLeft >= max - 4;
+          wrap.classList.toggle('at-start', prev.disabled);
+          wrap.classList.toggle('at-end', next.disabled);
+        };
+        strip.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        // колесо миші гортає стрічку вбік
+        strip.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          const max = strip.scrollWidth - strip.clientWidth; if (max <= 4) return;
+          if ((e.deltaY < 0 && strip.scrollLeft <= 0) || (e.deltaY > 0 && strip.scrollLeft >= max)) return;
+          e.preventDefault(); strip.scrollLeft += e.deltaY;
+        }, { passive: false });
+        new ResizeObserver(update).observe(strip);
+        update();
+      });
     }
 
     function renderTalismanPreview() {
@@ -1952,7 +2010,7 @@ body {
         const next = document.createElement('button');
         next.className = 'btn btn-primary';
         next.textContent = `Перейти до розділу ${nextLevel} ▶`;
-        next.addEventListener('click', () => switchQuizLevel('quiz_ch' + nextLevel));
+        next.addEventListener('click', () => { switchQuizLevel('quiz_ch' + nextLevel); window.scrollTo({ top: 0, behavior: 'smooth' }); });
         actions.appendChild(next);
       }
 
@@ -2021,7 +2079,7 @@ body {
       const target = document.getElementById(stageId);
       if (target) target.classList.add('active');
       const btn = document.querySelector(`.quiz-level-btn[data-quiz-level="${stageId}"]`);
-      if (btn) btn.classList.add('active');
+      if (btn) { btn.classList.add('active'); centerInStrip(btn); }
     }
 
     // ================= 4. СЛОВНИК =================
@@ -2371,7 +2429,7 @@ ${EXPORT_MARKER}${payload}
         card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDictCard(card); } });
       });
 
-      checkStorage(); initFretboardAndStamps(); loadSavedData(); applyStateToUI(); renderSortGame(); renderCustomWords(); renderDilemma();
+      initScrollArrows(); checkStorage(); initFretboardAndStamps(); loadSavedData(); applyStateToUI(); renderSortGame(); renderCustomWords(); renderDilemma();
     });
 
 (() => {
