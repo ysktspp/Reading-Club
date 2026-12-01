@@ -329,6 +329,43 @@ body {
 
     /* Друк щоденника */
 
+    /* Розділи 12–14 */
+    .task-list { margin: 8px 0 0 20px; display: flex; flex-direction: column; gap: 2px; font-weight: 700; }
+    .bonus-box { margin-top: 14px; background: var(--sun-soft); border: 2px dashed #f2cf75; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.92rem; color: var(--petrol); }
+    .song-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; margin: 18px 0; align-items: start; }
+    .song-sheet { background: repeating-linear-gradient(#fff 0 37px, #d9ecf7 37px 38px); border: 1px solid #d9ecf7; border-left: 4px solid #f2a7a7; border-radius: 8px; padding: 12px 16px 16px 20px; box-shadow: 0 6px 18px -12px rgba(38,70,83,0.4); }
+    .song-title { width: 100%; border: 0; background: transparent; font: 700 1.6rem 'Caveat', cursive; color: var(--clay); text-align: center; outline: none; height: 38px; }
+    .song-line { display: flex; align-items: center; gap: 8px; height: 38px; }
+    .song-num { font: 700 1.1rem 'Caveat', cursive; color: var(--sky); width: 14px; }
+    .song-wrap > * { min-width: 0; }
+    .song-line input { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; font: 700 1.35rem 'Caveat', cursive; color: var(--petrol); outline: none; height: 36px; }
+    .song-line input:focus, .song-title:focus { background: rgba(255, 209, 102, 0.18); border-radius: 6px; }
+    .album-cover { position: relative; width: 210px; height: 210px; margin: 0 auto 6px; }
+    .album-vinyl { position: absolute; top: 12px; right: -30px; width: 186px; height: 186px; border-radius: 50%; background: radial-gradient(circle, var(--clay) 0 14%, #222 15% 17%, #1b1b1b 18%, #333 30%, #1b1b1b 31%, #2a2a2a 45%, #1b1b1b 46%, #2b2b2b 60%, #111 70%); box-shadow: 0 6px 16px rgba(0,0,0,0.25); }
+    .album-front { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(150deg, #8ecae6 0%, #3a86c8 45%, #e76f51 100%); color: #fff; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 24px -10px rgba(38,70,83,0.6); overflow: hidden; }
+    .album-front::after { content: "🎸"; position: absolute; right: 8px; bottom: 30px; font-size: 3.6rem; opacity: 0.35; transform: rotate(-20deg); }
+    .album-band { font: 900 1.25rem/1.15 'Plus Jakarta Sans', sans-serif; text-transform: uppercase; word-break: break-word; text-shadow: 0 2px 6px rgba(0,0,0,0.25); position: relative; z-index: 1; }
+    .album-sub { font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; position: relative; z-index: 1; }
+    .album-song { font: 700 1.4rem/1.1 'Caveat', cursive; word-break: break-word; position: relative; z-index: 1; }
+    .med-kit { margin: 18px 0 20px; background: #fff; border: 3px solid #e63946; border-radius: 20px; overflow: hidden; }
+    .med-kit-head { background: #e63946; color: #fff; font: 900 1.1rem 'Plus Jakarta Sans', sans-serif; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+    .med-cross { background: #fff; color: #e63946; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .med-kit > .med-grid, .med-kit > .bonus-box { margin-left: 14px; margin-right: 14px; }
+    .med-kit > .bonus-box { margin-bottom: 14px; }
+    .med-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 14px; }
+    .med-card { border: 2px solid var(--mc); border-radius: 14px 14px 18px 18px; background: #fff; overflow: hidden; }
+    .med-cap { height: 14px; background: var(--mc); }
+    .med-body { padding: 10px 12px 12px; background: linear-gradient(180deg, color-mix(in srgb, var(--mc) 10%, #fff), #fff 70%); }
+    .med-type { font-weight: 900; font-size: 0.88rem; color: var(--petrol); }
+    .med-body .form-input { font-weight: 800; }
+    .fashion-tag { position: sticky; top: 90px; background: #fffdf8; border: 2px solid #d9c9b4; border-radius: 10px 40px 10px 10px; padding: 34px 18px 20px; text-align: center; box-shadow: 0 10px 24px -14px rgba(38,70,83,0.5); transform: rotate(2deg); }
+    .ft-hole { position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid #d9c9b4; background: var(--bg); }
+    .ft-brand { font-size: 0.7rem; font-weight: 900; letter-spacing: 3px; color: var(--text-muted); }
+    .ft-emblem { font-size: 3.4rem; line-height: 1.3; margin: 6px 0; }
+    .ft-name { font: 700 1.7rem/1.1 'Caveat', cursive; color: var(--clay); word-break: break-word; }
+    .ft-items { margin-top: 10px; font-size: 0.82rem; color: var(--text); text-align: left; line-height: 1.5; border-top: 1px dashed #d9c9b4; padding-top: 10px; word-break: break-word; }
+    @media (max-width: 720px) { .song-wrap { grid-template-columns: 1fr; } .song-line input { font-size: 1.15rem; } .album-cover { margin-right: auto; margin-left: calc(50% - 135px); } .fashion-tag { position: relative; top: 0; order: -1; transform: none; } }
+
     /* Опитування про піцу (розділ 11) */
     .pz-poll { background: #fff; border: 2px solid var(--border-accent); border-radius: var(--radius-md); padding: 18px 18px 16px; margin: 18px 0 20px; }
     .pz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -788,7 +825,10 @@ body {
         <button class="ch-btn" onclick="switchChapter('ch9')">9 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch10')">10 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch11')">11 розділ</button>
-        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">12–23 розділи ⏳</button>
+        <button class="ch-btn" onclick="switchChapter('ch12')">12 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch13')">13 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch14')">14 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">15–23 розділи ⏳</button>
       </div>
 
       <!-- ВМІСТ 1 РОЗДІЛУ -->
@@ -1264,10 +1304,187 @@ body {
         </div>
       </div>
 
+      <!-- ВМІСТ 12 РОЗДІЛУ -->
+      <div id="ch12" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge">Розділ 12 • стор. 78–86</span>
+            <h3 class="ch-title">Пісня, яка лікує поганий настрій</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">🎤</div>
+            <div class="task-body">
+              <h4>Творче завдання: Мій маленький хіт</h4>
+              <p>Сєня та Данька вирішили написати пісню про депресію, але текст вийшов доволі кумедним.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">🎸 Уяви, що ти теж учасник/учасниця гурту Сєні та Даньки. Придумай власний маленький хіт про один із цих моментів: невдалий день, поганий настрій, прикру ситуацію або момент, коли все пішло не за планом.</p>
+              <ul class="task-list">
+                <li>Придумай назву пісні.</li>
+                <li>Напиши 4 рядки її тексту.</li>
+                <li>Додай хоча б одну смішну риму.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="song-wrap">
+            <div class="song-sheet">
+              <input type="text" class="song-title" id="ch12_song_title" maxlength="60" placeholder="Назва пісні" oninput="syncData('ch12_song_title', this.value)">
+                <div class="song-line"><span class="song-num">1</span><input type="text" id="ch12_l1" maxlength="80" placeholder="Прокинувся я — а будильник мовчить..." oninput="syncData('ch12_l1', this.value)"></div>
+                <div class="song-line"><span class="song-num">2</span><input type="text" id="ch12_l2" maxlength="80" placeholder="..." oninput="syncData('ch12_l2', this.value)"></div>
+                <div class="song-line"><span class="song-num">3</span><input type="text" id="ch12_l3" maxlength="80" placeholder="..." oninput="syncData('ch12_l3', this.value)"></div>
+                <div class="song-line"><span class="song-num">4</span><input type="text" id="ch12_l4" maxlength="80" placeholder="..." oninput="syncData('ch12_l4', this.value)"></div>
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol); display: block; margin-top: 12px;">😂 Моя найсмішніша рима (два слова, що римуються):</label>
+              <input type="text" class="form-input" id="ch12_rhyme" maxlength="60" placeholder="Наприклад: пиріжки — синяки" oninput="syncData('ch12_rhyme', this.value)">
+            </div>
+            <div>
+              <div class="album-cover" aria-live="polite">
+                <div class="album-vinyl"></div>
+                <div class="album-front">
+                  <div class="album-band" id="albumBand">Назва гурту</div>
+                  <div class="album-sub">дебютний альбом</div>
+                  <div class="album-song" id="albumSong">«Назва пісні»</div>
+                </div>
+              </div>
+              <div class="bonus-box">
+                <b>⭐ Бонус:</b> придумай назву гурту
+                <input type="text" class="form-input" id="ch12_band" maxlength="40" placeholder="Назва нашого гурту" oninput="syncData('band_name', this.value)">
+                <p style="margin-top: 8px; font-size: 0.85rem;">🎨 і <strong>намалюй обкладинку дебютного альбому</strong> у паперовому читацькому щоденнику.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 12 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch12_mood" data-mood-text="😂 Сміюся з власної пісні!">😂</button><button class="ch-mood-btn" data-mood-target="ch12_mood" data-mood-text="🎤 Відчуваю себе рок-зіркою">🎤</button><button class="ch-mood-btn" data-mood-target="ch12_mood" data-mood-text="📐 Співчуваю Аліні з алгеброю">📐</button><button class="ch-mood-btn" data-mood-target="ch12_mood" data-mood-text="😮 Хто ж поїде на Кубок?!">😮</button></div>
+            <div class="mood-status" id="ch12_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВМІСТ 13 РОЗДІЛУ -->
+      <div id="ch13" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--green-soft); color:var(--lime-dark); border-color:#d4efdf;">Розділ 13 • стор. 87–93</span>
+            <h3 class="ch-title">Слова, які допомагають не здаватися</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">🩹</div>
+            <div class="task-body">
+              <h4>Творче завдання: Аптечка для тих, хто засмутився</h4>
+              <p>Аліні не вдалося потрапити до учасників Кубка. Вона засмутилася, розсердилася на Ніну, але згодом зрозуміла, що подруга не хотіла її образити.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">💚 Уяви, що ти тренер або тренерка з підтримки настрою. Наповни аптечку п'ятьма невидимими ліками: придумай назву кожних ліків і напиши, як вони діють.</p>
+              <p style="margin-top: 6px; font-style: italic;">Наприклад: «Обіймітон — одна міцна обіймашка, і світ уже не здається таким поганим».</p>
+            </div>
+          </div>
+          <div class="med-kit">
+            <div class="med-kit-head"><span class="med-cross">✚</span> Аптечка для тих, хто засмутився</div>
+            <div class="med-grid">
+              <div class="med-card" style="--mc:#f4a261;">
+                <div class="med-cap"></div>
+                <div class="med-body">
+                  <div class="med-type">💊 Ліки від розчарування 😞</div>
+                  <input type="text" class="form-input" id="ch13_m1_name" maxlength="40" placeholder="Назва ліків" oninput="syncData('ch13_m1_name', this.value)">
+                  <textarea class="form-textarea" id="ch13_m1_eff" rows="2" placeholder="Як діють? «Щезайсумін» — ..." oninput="syncData('ch13_m1_eff', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="med-card" style="--mc:#e76f51;">
+                <div class="med-cap"></div>
+                <div class="med-body">
+                  <div class="med-type">💊 Ліки від злості 😠</div>
+                  <input type="text" class="form-input" id="ch13_m2_name" maxlength="40" placeholder="Назва ліків" oninput="syncData('ch13_m2_name', this.value)">
+                  <textarea class="form-textarea" id="ch13_m2_eff" rows="2" placeholder="Як діють? «Охолоджуйка» — ..." oninput="syncData('ch13_m2_eff', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="med-card" style="--mc:#3a86c8;">
+                <div class="med-cap"></div>
+                <div class="med-body">
+                  <div class="med-type">💊 Ліки від невпевненості в собі 🙈</div>
+                  <input type="text" class="form-input" id="ch13_m3_name" maxlength="40" placeholder="Назва ліків" oninput="syncData('ch13_m3_name', this.value)">
+                  <textarea class="form-textarea" id="ch13_m3_eff" rows="2" placeholder="Як діють? «Сміливець-форте» — ..." oninput="syncData('ch13_m3_eff', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="med-card" style="--mc:#6a994e;">
+                <div class="med-cap"></div>
+                <div class="med-body">
+                  <div class="med-type">💊 Ліки від бажання все кинути 🏳️</div>
+                  <input type="text" class="form-input" id="ch13_m4_name" maxlength="40" placeholder="Назва ліків" oninput="syncData('ch13_m4_name', this.value)">
+                  <textarea class="form-textarea" id="ch13_m4_eff" rows="2" placeholder="Як діють? «Нездавайкін» — ..." oninput="syncData('ch13_m4_eff', this.value)"></textarea>
+                </div>
+              </div>
+              <div class="med-card" style="--mc:#9b6fb3;">
+                <div class="med-cap"></div>
+                <div class="med-body">
+                  <div class="med-type">💊 Ліки для повернення усмішки 😊</div>
+                  <input type="text" class="form-input" id="ch13_m5_name" maxlength="40" placeholder="Назва ліків" oninput="syncData('ch13_m5_name', this.value)">
+                  <textarea class="form-textarea" id="ch13_m5_eff" rows="2" placeholder="Як діють? «Усміхайлик» — ..." oninput="syncData('ch13_m5_eff', this.value)"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="bonus-box" style="margin-top: 14px;">
+              <b>⭐ Бонус: Інструкція до аптечки</b> — коли, як і кому її потрібно застосовувати?
+              <textarea class="form-textarea" id="ch13_instr" rows="3" placeholder="Застосовувати, коли... Приймати по... Підходить для..." oninput="syncData('ch13_instr', this.value)"></textarea>
+            </div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 13 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch13_mood" data-mood-text="😢 Шкода Аліну">😢</button><button class="ch-mood-btn" data-mood-target="ch13_mood" data-mood-text="🤝 Добре, що дівчата помирилися">🤝</button><button class="ch-mood-btn" data-mood-target="ch13_mood" data-mood-text="💪 Не здаватися!">💪</button><button class="ch-mood-btn" data-mood-target="ch13_mood" data-mood-text="🛍️ Чекаю на шопінг у ЦУМі">🛍️</button></div>
+            <div class="mood-status" id="ch13_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВМІСТ 14 РОЗДІЛУ -->
+      <div id="ch14" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--sky-soft); color:var(--blue-dark); border-color:#cfe8f5;">Розділ 14 • стор. 94–103</span>
+            <h3 class="ch-title">Колекція для майбутньої першої ракетки</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">👗</div>
+            <div class="task-body">
+              <h4>Творче завдання: Мій образ для найважливішого матчу</h4>
+              <p>Аліна приміряла білу тенісну сукню, у якій уявила себе учасницею Вімблдона. Вона настільки повірила у свою мрію, що навіть вирішила її купити.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">✏️ Створи дизайн власного спортивного образу, у якому ти хотів/хотіла б вийти на найважливіший матч у своєму житті. Придумай йому назву, ніби це нова колекція відомого дизайнера.</p>
+              <p style="margin-top: 6px;">🎨 А потім <strong>намалюй свій образ</strong> у паперовому читацькому щоденнику.</p>
+            </div>
+          </div>
+          <div class="talisman-wrap">
+            <div>
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol);">✨ Назва колекції:</label>
+              <input type="text" class="form-input" id="ch14_coll" maxlength="50" placeholder="Наприклад: «Біла блискавка»" oninput="syncData('ch14_coll', this.value)">
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol); display: block; margin-top: 12px;">👕 Одяг або форма</label>
+              <input type="text" class="form-input" id="ch14_clothes" maxlength="80" placeholder="Наприклад: біла сукня з блакитними блискавками" oninput="syncData('ch14_clothes', this.value)">
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol); display: block; margin-top: 12px;">👟 Взуття</label>
+              <input type="text" class="form-input" id="ch14_shoes" maxlength="80" placeholder="Наприклад: кросівки з квітами, як у Ніни" oninput="syncData('ch14_shoes', this.value)">
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol); display: block; margin-top: 12px;">🧢 Аксесуари</label>
+              <input type="text" class="form-input" id="ch14_acc" maxlength="80" placeholder="Наприклад: пов'язка на голову, браслет, кепка" oninput="syncData('ch14_acc', this.value)">
+              <label style="font-size: 0.88rem; font-weight: 700; color: var(--petrol); display: block; margin-top: 12px;">🍀 Особливий символ чи емблема на удачу:</label>
+              <div class="talisman-picker"><button type="button" class="tal-emoji-btn emb-btn" data-emblem="⭐" aria-label="Обрати емблему ⭐">⭐</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="⚡" aria-label="Обрати емблему ⚡">⚡</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🔥" aria-label="Обрати емблему 🔥">🔥</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🦋" aria-label="Обрати емблему 🦋">🦋</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🌻" aria-label="Обрати емблему 🌻">🌻</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🍀" aria-label="Обрати емблему 🍀">🍀</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🌈" aria-label="Обрати емблему 🌈">🌈</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🐯" aria-label="Обрати емблему 🐯">🐯</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🦅" aria-label="Обрати емблему 🦅">🦅</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="💎" aria-label="Обрати емблему 💎">💎</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="🎾" aria-label="Обрати емблему 🎾">🎾</button><button type="button" class="tal-emoji-btn emb-btn" data-emblem="👑" aria-label="Обрати емблему 👑">👑</button></div>
+              <input type="text" class="form-input" id="ch14_symbol" maxlength="80" placeholder="Що означає твоя емблема?" oninput="syncData('ch14_symbol', this.value)" style="margin-top: 0;">
+              <div class="bonus-box" style="margin-top: 14px;">
+                <b>⭐ Бонус:</b> на яку важливу подію ти одягнеш цей образ і чому саме він допоможе тобі відчути себе впевнено?
+                <textarea class="form-textarea" id="ch14_event" rows="3" placeholder="Я одягну цей образ на..., бо..." oninput="syncData('ch14_event', this.value)"></textarea>
+              </div>
+            </div>
+            <div class="fashion-tag" aria-live="polite">
+              <div class="ft-hole"></div>
+              <div class="ft-brand">НОВА КОЛЕКЦІЯ</div>
+              <div class="ft-emblem" id="ftEmblem">❔</div>
+              <div class="ft-name" id="ftName">«Без назви»</div>
+              <div class="ft-items" id="ftItems">Опиши свій образ, і він з'явиться тут ✨</div>
+            </div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 14 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch14_mood" data-mood-text="🛍️ Теж хочу на шопінг!">🛍️</button><button class="ch-mood-btn" data-mood-target="ch14_mood" data-mood-text="👗 Аліна в сукні — чемпіонка!">👗</button><button class="ch-mood-btn" data-mood-target="ch14_mood" data-mood-text="🥯 Хочу скуштувати перепічку">🥯</button><button class="ch-mood-btn" data-mood-target="ch14_mood" data-mood-text="🏆 Вірю в мрію про Вімблдон">🏆</button></div>
+            <div class="mood-status" id="ch14_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
       <div id="ch_soon" class="chapter-content">
         <div class="card" style="text-align: center; padding: 40px 20px;">
           <div style="font-size: 3rem; margin-bottom: 10px;">📖</div>
-          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (12–23)</h3>
+          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (15–23)</h3>
           <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
             Ми відкриваємо нові завдання поступово на кожній зустрічі читацького клубу. Читайте далі разом із нами!
           </p>
@@ -1323,6 +1540,18 @@ body {
             <div class="entry-card">
               <h5>🍕 Улюблена піца класу (Розділ 11):</h5>
               <div class="entry-text" id="diary_ch11"><span class="entry-empty">Результати опитування з'являться тут після голосування у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🎤 Мій маленький хіт (Розділ 12):</h5>
+              <div class="entry-text" id="diary_ch12"><span class="entry-empty">Твоя пісня з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🩹 Аптечка для тих, хто засмутився (Розділ 13):</h5>
+              <div class="entry-text" id="diary_ch13"><span class="entry-empty">Твоя аптечка з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>👗 Моя колекція (Розділ 14):</h5>
+              <div class="entry-text" id="diary_ch14"><span class="entry-empty">Твій образ з'явиться тут після заповнення у "Маршруті"...</span></div>
             </div>
             <div class="entry-card">
               <h5>✨ Мої ідеї та роздуми про книгу:</h5>
@@ -1607,12 +1836,13 @@ body {
     let diaryData = {
       ch1_dislike: '', friend_sasha: '', friend_misha: '', friend_andryukha: '', friend_danko: '',
       ch3_sacrifice: '', general_review: '', band_name: '', cheer_slogan: '', student_name: '',
-      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '', ch11_mood: '',
+      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '', ch11_mood: '', ch12_mood: '', ch13_mood: '', ch14_mood: '',
       ch5_reflection: '', ch6_reflection: '', ch7_reflection: '', ch8_reflection: '',
       ch8_song_happy: '', ch8_why_happy: '', ch8_song_dance: '', ch8_why_dance: '', ch8_song_dedicate: '', ch8_why_dedicate: '',
       ch9_comic_title: '', ch9_s1: '', ch9_f1: '', ch9_s2: '', ch9_f2: '', ch9_s3: '', ch9_f3: '', ch9_s4: '', ch9_f4: '',
       ch10_tal_emoji: '', ch10_tal_name: '', ch10_tal_power: '', ch10_tal_help: '',
       ch11_pizza: null,
+      ch12_song_title: '', ch12_l1: '', ch12_l2: '', ch12_l3: '', ch12_l4: '', ch12_rhyme: '', ch13_m1_name: '', ch13_m1_eff: '', ch13_m2_name: '', ch13_m2_eff: '', ch13_m3_name: '', ch13_m3_eff: '', ch13_m4_name: '', ch13_m4_eff: '', ch13_m5_name: '', ch13_m5_eff: '', ch13_instr: '', ch14_coll: '', ch14_clothes: '', ch14_shoes: '', ch14_acc: '', ch14_symbol: '', ch14_emblem: '', ch14_event: '',
       quiz_unlocked: 1, poll_choice: ''
     };
     const DIARY_DEFAULTS = Object.assign({}, diaryData);
@@ -1776,6 +2006,26 @@ body {
       });
     }
 
+    function renderCh12to14Previews() {
+      const t = (v) => (v || '').trim();
+      const band = document.getElementById('albumBand');
+      if (band) {
+        band.textContent = t(diaryData.band_name) || 'Назва гурту';
+        document.getElementById('albumSong').textContent = t(diaryData.ch12_song_title) ? `«${t(diaryData.ch12_song_title)}»` : '«Назва пісні»';
+      }
+      const ftName = document.getElementById('ftName');
+      if (ftName) {
+        ftName.textContent = t(diaryData.ch14_coll) ? `«${t(diaryData.ch14_coll)}»` : '«Без назви»';
+        document.getElementById('ftEmblem').textContent = diaryData.ch14_emblem || '❔';
+        const items = [['👕', diaryData.ch14_clothes], ['👟', diaryData.ch14_shoes], ['🧢', diaryData.ch14_acc], [diaryData.ch14_emblem || '🍀', diaryData.ch14_symbol]].filter(([, v]) => t(v));
+        const box = document.getElementById('ftItems');
+        box.textContent = '';
+        if (!items.length) box.textContent = 'Опиши свій образ, і він з\'явиться тут ✨';
+        items.forEach(([ic, v]) => { const d = document.createElement('div'); d.textContent = `${ic} ${t(v)}`; box.appendChild(d); });
+        document.querySelectorAll('.emb-btn').forEach(b => b.classList.toggle('selected', b.dataset.emblem === diaryData.ch14_emblem));
+      }
+    }
+
     function renderTalismanPreview() {
       const icon = document.getElementById('talPreviewIcon'); if (!icon) return;
       icon.textContent = diaryData.ch10_tal_emoji || '❔';
@@ -1929,6 +2179,32 @@ body {
         d10.innerHTML = parts.length > 0 ? parts.join('<br>') : '<span class="entry-empty">Твій талісман з\'явиться тут після заповнення у "Маршруті"...</span>';
       }
       renderTalismanPreview();
+      renderCh12to14Previews();
+
+      const MED_TYPES = ['від розчарування', 'від злості', 'від невпевненості', 'від бажання все кинути', 'для усмішки'];
+      const fillEntry = (id, parts, emptyText) => {
+        const el = document.getElementById(id); if (!el) return;
+        const ok = parts.filter(Boolean);
+        el.innerHTML = ok.length ? ok.join('<br>') : `<span class="entry-empty">${emptyText}</span>`;
+      };
+      const tt = (v) => (v || '').trim();
+      fillEntry('diary_ch12', [
+        tt(diaryData.ch12_song_title) && `<strong>«${escapeHtml(tt(diaryData.ch12_song_title))}»</strong>${tt(diaryData.band_name) ? ' — гурт ' + escapeHtml(tt(diaryData.band_name)) : ''}`,
+        ...[1, 2, 3, 4].map(i => tt(diaryData['ch12_l' + i]) && `🎵 ${escapeHtml(tt(diaryData['ch12_l' + i]))}`),
+        tt(diaryData.ch12_rhyme) && `😂 Рима: ${escapeHtml(tt(diaryData.ch12_rhyme))}`
+      ], 'Твоя пісня з\'явиться тут після заповнення у "Маршруті"...');
+      fillEntry('diary_ch13', [
+        ...[1, 2, 3, 4, 5].map(i => (tt(diaryData[`ch13_m${i}_name`]) || tt(diaryData[`ch13_m${i}_eff`])) && `💊 <strong>${escapeHtml(tt(diaryData[`ch13_m${i}_name`]) || 'Ліки')}</strong> (${MED_TYPES[i - 1]})${tt(diaryData[`ch13_m${i}_eff`]) ? ' — ' + escapeHtml(tt(diaryData[`ch13_m${i}_eff`])) : ''}`),
+        tt(diaryData.ch13_instr) && `📋 Інструкція: ${escapeHtml(tt(diaryData.ch13_instr))}`
+      ], 'Твоя аптечка з\'явиться тут після заповнення у "Маршруті"...');
+      fillEntry('diary_ch14', [
+        (tt(diaryData.ch14_coll) || diaryData.ch14_emblem) && `<strong>${escapeHtml((diaryData.ch14_emblem ? diaryData.ch14_emblem + ' ' : '') + (tt(diaryData.ch14_coll) ? '«' + tt(diaryData.ch14_coll) + '»' : ''))}</strong>`,
+        tt(diaryData.ch14_clothes) && `👕 ${escapeHtml(tt(diaryData.ch14_clothes))}`,
+        tt(diaryData.ch14_shoes) && `👟 ${escapeHtml(tt(diaryData.ch14_shoes))}`,
+        tt(diaryData.ch14_acc) && `🧢 ${escapeHtml(tt(diaryData.ch14_acc))}`,
+        tt(diaryData.ch14_symbol) && `🍀 ${escapeHtml(tt(diaryData.ch14_symbol))}`,
+        tt(diaryData.ch14_event) && `🏆 ${escapeHtml(tt(diaryData.ch14_event))}`
+      ], 'Твій образ з\'явиться тут після заповнення у "Маршруті"...');
 
       const d11 = document.getElementById('diary_ch11');
       if (d11) {
@@ -2477,6 +2753,27 @@ ${[1, 2, 3, 4].map(i => `- Кадр ${i}${i === 4 ? ' (фінал)' : ''}: ${dia
 ${(() => { const l = Array.isArray(diaryData.ch11_pizza) ? diaryData.ch11_pizza : []; const v = l.filter(p => p.votes > 0).sort((a, b) => b.votes - a.votes); return v.length ? pizzaSummaryText(l) + '\n' + v.map(p => `- ${p.name}: ${p.votes} ${votesWord(p.votes)}`).join('\n') : 'Опитування ще не проведено'; })()}
 Настрій: ${diaryData.ch11_mood || 'Не відзначено'}
 
+[РОЗДІЛ 12. ПІСНЯ, ЯКА ЛІКУЄ ПОГАНИЙ НАСТРІЙ]
+Назва пісні: ${diaryData.ch12_song_title || 'Не заповнено'}
+${[1, 2, 3, 4].map(i => `  ${diaryData['ch12_l' + i] || '...'}`).join('\n')}
+Смішна рима: ${diaryData.ch12_rhyme || 'Не заповнено'}
+Назва гурту: ${diaryData.band_name || 'Не заповнено'}
+Настрій: ${diaryData.ch12_mood || 'Не відзначено'}
+
+[РОЗДІЛ 13. АПТЕЧКА ДЛЯ ТИХ, ХТО ЗАСМУТИВСЯ]
+${['Ліки від розчарування', 'Ліки від злості', 'Ліки від невпевненості в собі', 'Ліки від бажання все кинути', 'Ліки для повернення усмішки'].map((t, i) => `- ${t}: ${diaryData['ch13_m' + (i + 1) + '_name'] || '-'} — ${diaryData['ch13_m' + (i + 1) + '_eff'] || '-'}`).join('\n')}
+Інструкція: ${diaryData.ch13_instr || 'Не заповнено'}
+Настрій: ${diaryData.ch13_mood || 'Не відзначено'}
+
+[РОЗДІЛ 14. КОЛЕКЦІЯ ДЛЯ МАЙБУТНЬОЇ ПЕРШОЇ РАКЕТКИ]
+Назва колекції: ${diaryData.ch14_coll || 'Не заповнено'}
+- Одяг: ${diaryData.ch14_clothes || '-'}
+- Взуття: ${diaryData.ch14_shoes || '-'}
+- Аксесуари: ${diaryData.ch14_acc || '-'}
+- Емблема на удачу: ${[diaryData.ch14_emblem, diaryData.ch14_symbol].filter(Boolean).join(' ') || '-'}
+Подія: ${diaryData.ch14_event || 'Не заповнено'}
+Настрій: ${diaryData.ch14_mood || 'Не відзначено'}
+
 [МОЇ ДУМКИ ТА ТВОРЧІСТЬ]
 - Головна думка: ${diaryData.general_review || 'Не заповнено'}
 - Назва для рок-гурту: ${diaryData.band_name || 'Не заповнено'}
@@ -2559,7 +2856,8 @@ ${EXPORT_MARKER}${payload}
       ch8_song_dedicate: 'ch8_song_dedicate', ch8_why_dedicate: 'ch8_why_dedicate',
       ch9_comic_title: 'ch9_comic_title', ch9_s1: 'ch9_s1', ch9_f1: 'ch9_f1', ch9_s2: 'ch9_s2', ch9_f2: 'ch9_f2',
       ch9_s3: 'ch9_s3', ch9_f3: 'ch9_f3', ch9_s4: 'ch9_s4', ch9_f4: 'ch9_f4',
-      ch10_tal_name: 'ch10_tal_name', ch10_tal_power: 'ch10_tal_power', ch10_tal_help: 'ch10_tal_help'
+      ch10_tal_name: 'ch10_tal_name', ch10_tal_power: 'ch10_tal_power', ch10_tal_help: 'ch10_tal_help',
+      ch12_band: 'band_name', ch12_song_title: 'ch12_song_title', ch12_l1: 'ch12_l1', ch12_l2: 'ch12_l2', ch12_l3: 'ch12_l3', ch12_l4: 'ch12_l4', ch12_rhyme: 'ch12_rhyme', ch13_m1_name: 'ch13_m1_name', ch13_m1_eff: 'ch13_m1_eff', ch13_m2_name: 'ch13_m2_name', ch13_m2_eff: 'ch13_m2_eff', ch13_m3_name: 'ch13_m3_name', ch13_m3_eff: 'ch13_m3_eff', ch13_m4_name: 'ch13_m4_name', ch13_m4_eff: 'ch13_m4_eff', ch13_m5_name: 'ch13_m5_name', ch13_m5_eff: 'ch13_m5_eff', ch13_instr: 'ch13_instr', ch14_coll: 'ch14_coll', ch14_clothes: 'ch14_clothes', ch14_shoes: 'ch14_shoes', ch14_acc: 'ch14_acc', ch14_symbol: 'ch14_symbol', ch14_event: 'ch14_event'
     };
 
     function loadSavedData() {
@@ -2575,7 +2873,7 @@ ${EXPORT_MARKER}${payload}
 
     function applyStateToUI() {
       Object.entries(FIELD_MAP).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = diaryData[key] || ''; });
-      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood', 'ch11_mood'].forEach(key => {
+      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood', 'ch11_mood', 'ch12_mood', 'ch13_mood', 'ch14_mood'].forEach(key => {
         const statusEl = document.getElementById(key); if (statusEl) statusEl.textContent = diaryData[key] || 'Обери настрій смайликом ☝️';
         document.querySelectorAll(`.ch-mood-btn[data-mood-target="${key}"]`).forEach(b => {
           b.classList.toggle('active-mood', !!diaryData[key] && b.dataset.moodText === diaryData[key]);
@@ -2601,6 +2899,10 @@ ${EXPORT_MARKER}${payload}
           const statusEl = document.getElementById(targetId); if (statusEl) statusEl.textContent = text;
           diaryData[targetId] = text; saveDiary();
         });
+      });
+
+      document.querySelectorAll('[data-emblem]').forEach(btn => {
+        btn.addEventListener('click', function() { syncData('ch14_emblem', this.dataset.emblem); });
       });
 
       document.querySelectorAll('[data-tal-emoji]').forEach(btn => {
