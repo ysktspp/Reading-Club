@@ -1621,6 +1621,7 @@ body {
             <option value="14">Розділ 14</option>
             <option value="15">Розділ 15</option>
             <option value="16">Розділ 16</option>
+            <option value="17">Розділ 17</option>
           </select>
           <button type="button" class="tp-btn" id="teacherOpenBtn">Відкрити до цього розділу</button>
           <button type="button" class="tp-btn ghost" id="teacherAllBtn">Відкрити всі</button>
@@ -1646,7 +1647,8 @@ body {
         <button class="quiz-level-btn locked" id="btn_quiz_ch14" data-quiz-level="quiz_ch14">🔒 Розділ 14 (Заблоковано)</button>
         <button class="quiz-level-btn locked" id="btn_quiz_ch15" data-quiz-level="quiz_ch15">🔒 Розділ 15 (Заблоковано)</button>
         <button class="quiz-level-btn locked" id="btn_quiz_ch16" data-quiz-level="quiz_ch16">🔒 Розділ 16 (Заблоковано)</button>
-        <button class="quiz-level-btn locked" id="btn_quiz_soon" onclick="alert('Наступні розділи відкриються згодом!')">🔒 Розділи 17-23 (Скоро)</button>
+        <button class="quiz-level-btn locked" id="btn_quiz_ch17" data-quiz-level="quiz_ch17">🔒 Розділ 17 (Заблоковано)</button>
+        <button class="quiz-level-btn locked" id="btn_quiz_soon" onclick="alert('Наступні розділи відкриються згодом!')">🔒 Розділи 18-23 (Скоро)</button>
       </div>
 
       <div id="quiz_ch1" class="quiz-stage active"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch1" style="width: 0%;"></div></div><div id="container_ch1"></div></div></div>
@@ -1665,6 +1667,7 @@ body {
       <div id="quiz_ch14" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch14" style="width: 0%;"></div></div><div id="container_ch14"></div></div></div>
       <div id="quiz_ch15" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch15" style="width: 0%;"></div></div><div id="container_ch15"></div></div></div>
       <div id="quiz_ch16" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch16" style="width: 0%;"></div></div><div id="container_ch16"></div></div></div>
+      <div id="quiz_ch17" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch17" style="width: 0%;"></div></div><div id="container_ch17"></div></div></div>
     </section>
 
     <!-- ================= 5. РОЗДІЛ: СЛОВНИК ================= -->
@@ -2422,9 +2425,14 @@ body {
       { q: "5. Чим Павло Петрович запропонував Сєні зайнятися, якщо з музикою не вийде?", opts: ["Малюванням", "Спробувати себе в тенісі", "Вигулювати такс", "Писати книжки"], correct: 1 }
     ];
 
+    const quizCh17Data = [
+      { q: "1. Хто запропонував оновлені слова до пісні?", opts: ["Сєня", "Пані Марина", "Аліна", "Ден Іванович"], correct: 2 },
+      { q: "2. Чим Павло Петрович здивував Аліну на цьому тренуванні?", opts: ["Він почав давати їй поради", "Він скасував тренування", "Він приніс їй нову ракетку", "Він заспівав пісню гурту"], correct: 0 }
+    ];
+
     const QUIZ_KEY = 'persha_raketka_quiz';
-    const MAX_QUIZ_LEVEL = 16;
-    let quizAnswers = { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {}, ch7: {}, ch8: {}, ch9: {}, ch10: {}, ch11: {}, ch12: {}, ch13: {}, ch14: {}, ch15: {}, ch16: {} };
+    const MAX_QUIZ_LEVEL = 17;
+    let quizAnswers = { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {}, ch7: {}, ch8: {}, ch9: {}, ch10: {}, ch11: {}, ch12: {}, ch13: {}, ch14: {}, ch15: {}, ch16: {}, ch17: {} };
 
     const quizConfig = {
       ch1: { level: 1, data: quizCh1Data, container: 'container_ch1', progress: 'progress_ch1' },
@@ -2442,7 +2450,8 @@ body {
       ch13: { level: 13, data: quizCh13Data, container: 'container_ch13', progress: 'progress_ch13' },
       ch14: { level: 14, data: quizCh14Data, container: 'container_ch14', progress: 'progress_ch14' },
       ch15: { level: 15, data: quizCh15Data, container: 'container_ch15', progress: 'progress_ch15' },
-      ch16: { level: 16, data: quizCh16Data, container: 'container_ch16', progress: 'progress_ch16' }
+      ch16: { level: 16, data: quizCh16Data, container: 'container_ch16', progress: 'progress_ch16' },
+      ch17: { level: 17, data: quizCh17Data, container: 'container_ch17', progress: 'progress_ch17' }
     };
 
     function cleanQuizAnswers(obj, total) {
@@ -2609,7 +2618,7 @@ body {
       4: '🎨 Розділ 4 (6 питань)', 5: '🎾 Розділ 5 (5 питань)', 6: '🎸 Розділ 6 (5 питань)',
       7: '🎾 Розділ 7 (4 питання)', 8: '🎸 Розділ 8 (4 питання)',
       9: '🎸 Розділ 9 (5 питань)', 10: '🎾 Розділ 10 (5 питань)',
-      11: '🥁 Розділ 11 (5 питань)', 12: '🎾 Розділ 12 (4 питання)', 13: '🎸 Розділ 13 (5 питань)', 14: '🛍️ Розділ 14 (4 питання)', 15: '🎸 Розділ 15 (4 питання)', 16: '🐶 Розділ 16 (5 питань)'
+      11: '🥁 Розділ 11 (5 питань)', 12: '🎾 Розділ 12 (4 питання)', 13: '🎸 Розділ 13 (5 питань)', 14: '🛍️ Розділ 14 (4 питання)', 15: '🎸 Розділ 15 (4 питання)', 16: '🐶 Розділ 16 (5 питань)', 17: '🎾 Розділ 17 (2 питання)'
     };
 
     function refreshQuizLocks() {
