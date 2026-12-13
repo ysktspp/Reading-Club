@@ -238,6 +238,13 @@ body {
     .quiz-level-btn:hover:not(.locked) { border-color: var(--clay); background: #fff8f5; }
     .quiz-level-btn.active { background: var(--clay); border-color: var(--clay); color: #fff; box-shadow: 0 4px 14px rgba(231, 111, 81, 0.35); }
     .quiz-level-btn.locked { background: #f1ede8; border-color: #e2d9cf; color: #a89f91; cursor: not-allowed; opacity: 0.8; }
+    .teacher-panel { background: #fffdf9; border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 10px 16px; margin-bottom: 18px; }
+    .teacher-panel summary { cursor: pointer; font-weight: 800; color: var(--petrol); list-style-position: inside; padding: 4px 0; }
+    .teacher-panel .tp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+    .teacher-panel select { flex: 1 1 200px; min-height: 44px; border: 2px solid var(--border); border-radius: 12px; padding: 8px 12px; font: inherit; font-weight: 700; color: var(--petrol); background: #fff; }
+    .teacher-panel .tp-btn { min-height: 44px; border: 2px solid var(--clay); background: var(--clay); color: #fff; font-weight: 800; border-radius: 50px; padding: 8px 18px; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .teacher-panel .tp-btn.ghost { background: #fff; color: var(--petrol); border-color: var(--border); }
+    .teacher-panel .tp-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
     .quiz-stage { display: none; }
     .quiz-stage.active { display: block; animation: slideUp 0.35s ease forwards; }
     .quiz-progress-bar { width: 100%; height: 8px; background: #f0e6dc; border-radius: 20px; margin-bottom: 24px; overflow: hidden; }
@@ -1587,6 +1594,33 @@ body {
         </p>
       </div>
 
+      <details class="teacher-panel" id="teacherPanel">
+        <summary>⚙️ Для вчителя: обрати розділ вікторини</summary>
+        <div class="tp-row">
+          <label for="teacherQuizSelect" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Розділ</label>
+          <select id="teacherQuizSelect">
+            <option value="1">Розділ 1</option>
+            <option value="2">Розділ 2</option>
+            <option value="3">Розділ 3</option>
+            <option value="4">Розділ 4</option>
+            <option value="5">Розділ 5</option>
+            <option value="6">Розділ 6</option>
+            <option value="7">Розділ 7</option>
+            <option value="8">Розділ 8</option>
+            <option value="9">Розділ 9</option>
+            <option value="10">Розділ 10</option>
+            <option value="11">Розділ 11</option>
+            <option value="12">Розділ 12</option>
+            <option value="13">Розділ 13</option>
+            <option value="14">Розділ 14</option>
+          </select>
+          <button type="button" class="tp-btn" id="teacherOpenBtn">Відкрити до цього розділу</button>
+          <button type="button" class="tp-btn ghost" id="teacherAllBtn">Відкрити всі</button>
+          <button type="button" class="tp-btn ghost" id="teacherResetBtn">Закрити знову</button>
+        </div>
+        <p class="tp-note">Відкриває всі розділи до обраного включно — зручно, якщо ви перейшли на інший пристрій або клас уже прочитав ці розділи. Прогрес зберігається на цьому пристрої.</p>
+      </details>
+
       <div class="quiz-nav-wrapper">
         <button class="quiz-level-btn active" id="btn_quiz_ch1" data-quiz-level="quiz_ch1">🎾 Розділ 1 (7 питань)</button>
         <button class="quiz-level-btn locked" id="btn_quiz_ch2" data-quiz-level="quiz_ch2">🔒 Розділ 2 (Заблоковано)</button>
@@ -2517,6 +2551,7 @@ body {
 
     function refreshQuizLocks() {
       const unlocked = diaryData.quiz_unlocked || 1;
+      const tSel = document.getElementById('teacherQuizSelect'); if (tSel) tSel.value = String(unlocked);
       for (let lvl = 1; lvl <= MAX_QUIZ_LEVEL; lvl++) {
         const btn = document.getElementById('btn_quiz_ch' + lvl);
         if (!btn) continue;
@@ -2533,6 +2568,29 @@ body {
         const activeLevel = Number(activeStage.id.replace('quiz_ch', '')) || 1;
         if (activeLevel > unlocked) switchQuizLevel('quiz_ch1');
       }
+    }
+
+    function teacherSetQuizLevel(level) {
+      const lvl = Math.max(1, Math.min(MAX_QUIZ_LEVEL, Number(level) || 1));
+      diaryData.quiz_unlocked = lvl; saveDiary();
+      refreshQuizLocks();
+      switchQuizLevel('quiz_ch' + lvl);
+      const sel = document.getElementById('teacherQuizSelect'); if (sel) sel.value = String(lvl);
+      return lvl;
+    }
+    function initTeacherPanel() {
+      const sel = document.getElementById('teacherQuizSelect'); if (!sel) return;
+      document.getElementById('teacherOpenBtn').addEventListener('click', () => {
+        const lvl = teacherSetQuizLevel(sel.value);
+        showToast(lvl === 1 ? 'Відкрито Розділ 1 🎾' : `🔓 Відкрито розділи 1–${lvl}`);
+      });
+      document.getElementById('teacherAllBtn').addEventListener('click', () => {
+        teacherSetQuizLevel(MAX_QUIZ_LEVEL); showToast(`🔓 Відкрито всі розділи (1–${MAX_QUIZ_LEVEL})`);
+      });
+      document.getElementById('teacherResetBtn').addEventListener('click', () => {
+        if (!confirm('Знову заблокувати всі розділи, крім першого?')) return;
+        teacherSetQuizLevel(1); showToast('🔒 Розділи знову заблоковано');
+      });
     }
 
     function switchQuizLevel(stageId) {
@@ -2915,6 +2973,7 @@ ${EXPORT_MARKER}${payload}
       });
 
       document.querySelectorAll('[data-quiz-level]').forEach(btn => { btn.addEventListener('click', function() { switchQuizLevel(this.dataset.quizLevel); }); });
+      initTeacherPanel();
       document.getElementById('btn_export_diary')?.addEventListener('click', exportDiaryFile);
       document.getElementById('importFileInput')?.addEventListener('change', function() { importDiaryFile(this.files && this.files[0]); this.value = ''; });
 
