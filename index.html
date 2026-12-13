@@ -339,6 +339,48 @@ body {
     .name-field .form-input { width: 260px; max-width: 100%; margin-top: 0; }
     .print-header { display: none; }
 
+    /* Розділи 15–18 */
+    .tk-label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--petrol); margin-top: 12px; }
+    .talisman-wrap > div > .tk-label:first-child { margin-top: 0; }
+    .tk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tk-tip { font-size: 0.85rem; color: var(--text-muted); margin-top: 12px; }
+    .gig-poster { position: sticky; top: 90px; background: radial-gradient(circle at 108% 104%, rgba(255,209,102,0.5) 0 24%, transparent 25%), linear-gradient(165deg, #264653 0%, #2a6f80 55%, #e76f51 130%); color: #fff; border-radius: 14px; padding: 18px 16px 16px; text-align: center; box-shadow: 0 14px 28px -14px rgba(38,70,83,0.7); transform: rotate(-1.5deg); border: 4px solid #fff; outline: 2px dashed rgba(38,70,83,0.35); outline-offset: 3px; overflow: hidden; }
+    .gp-top { font-size: 0.7rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: #ffd166; }
+    .gp-logo { font-size: 3.8rem; line-height: 1.25; margin: 6px 0 2px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); animation: talFloat 3s ease-in-out infinite; }
+    .gp-band { font: 900 1.35rem/1.1 'Plus Jakarta Sans', sans-serif; text-transform: uppercase; word-break: break-word; text-shadow: 0 2px 0 #e76f51; }
+    .gp-logo-desc { font-size: 0.75rem; opacity: 0.8; margin-top: 4px; word-break: break-word; }
+    .gp-slogan { font: 700 1.35rem/1.15 'Caveat', cursive; color: #ffd166; margin: 10px 0; word-break: break-word; }
+    .gp-info { background: rgba(255,255,255,0.14); border-radius: 10px; padding: 8px; font-size: 0.85rem; font-weight: 700; display: grid; gap: 3px; word-break: break-word; }
+    .gp-ticket { margin-top: 10px; display: inline-block; background: #fff; color: var(--clay); font-weight: 900; font-size: 0.72rem; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px; }
+    .letter-paper { position: relative; margin: 18px 0; background: repeating-linear-gradient(#fffdf6 0 31px, #e9dcc4 31px 32px); border: 1px solid #e9dcc4; border-left: 4px solid #f2a7a7; border-radius: 10px; padding: 18px 20px 14px 24px; box-shadow: 0 8px 20px -14px rgba(38,70,83,0.5); }
+    .lp-stamp { position: absolute; top: 12px; right: 14px; width: 54px; height: 62px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: #fff3ee; border: 3px dotted var(--clay); transform: rotate(6deg); }
+    .lp-to { font: 700 1.35rem 'Caveat', cursive; color: var(--clay); padding-right: 70px; line-height: 32px; }
+    .lp-text { width: 100%; border: 0; background: transparent; resize: vertical; font: 700 1.3rem/32px 'Caveat', cursive; color: var(--petrol); outline: none; min-height: 224px; padding: 0; }
+    .lp-text:focus { background: rgba(255, 209, 102, 0.12); }
+    .lp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+    .lp-count { font-size: 0.82rem; font-weight: 800; color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; }
+    .lp-count.ok { color: var(--lime-dark); border-color: #b5d69a; background: var(--green-soft); }
+    .lp-sign { font: 700 1.3rem 'Caveat', cursive; color: var(--petrol); }
+    .lp-sign input { border: 0; border-bottom: 2px dashed #e9dcc4; background: transparent; font: inherit; color: var(--clay); width: 150px; outline: none; }
+    .care-poster { margin: 18px 0; background: linear-gradient(160deg, #fffaf0, #eef7e6); border: 3px solid #b5d69a; border-radius: 22px; padding: 18px 18px 14px; box-shadow: 0 10px 24px -16px rgba(77,124,15,0.6); }
+    .cp-title { text-align: center; font: 700 2rem/1.1 'Caveat', cursive; color: var(--green); margin-bottom: 10px; }
+    .cp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .cp-list li { display: flex; align-items: center; gap: 10px; }
+    .cp-list .form-input { margin-top: 0; background: #fff; }
+    .cp-num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--cc); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px -2px var(--cc); }
+    .cp-foot, .sl-foot { text-align: center; font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-top: 12px; }
+    .summer-list { margin: 18px 0; background: linear-gradient(170deg, #fff8e1 0%, #eaf6fc 100%); border: 3px dashed #f2cf75; border-radius: 22px; padding: 18px; }
+    .sl-title { text-align: center; font: 700 2rem/1.1 'Caveat', cursive; color: #c47f00; }
+    .sl-hint { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
+    .sl-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .sl-icon { flex: none; width: 52px; height: 52px; font-size: 1.7rem; border-radius: 50%; background: #fff; border: 2px solid #f2cf75; cursor: pointer; transition: transform 0.2s; }
+    .sl-icon:hover { transform: rotate(-10deg) scale(1.08); }
+    .sl-field { flex: 1; min-width: 0; }
+    .sl-field .form-input { margin-top: 4px; background: #fff; }
+    .sl-tag { display: inline-block; font-size: 0.72rem; font-weight: 900; color: #fff; background: var(--st); border-radius: 20px; padding: 2px 10px; }
+    @media (max-width: 720px) { .gig-poster { position: relative; top: 0; order: -1; transform: none; } }
+    @media (max-width: 520px) { .tk-two { grid-template-columns: 1fr; } .lp-text { font-size: 1.15rem; } }
+
     /* Друк щоденника */
 
     /* Розділи 12–14 */
@@ -841,7 +883,11 @@ body {
         <button class="ch-btn" onclick="switchChapter('ch12')">12 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch13')">13 розділ</button>
         <button class="ch-btn" onclick="switchChapter('ch14')">14 розділ</button>
-        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">15–23 розділи ⏳</button>
+        <button class="ch-btn" onclick="switchChapter('ch15')">15 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch16')">16 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch17')">17 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch18')">18 розділ</button>
+        <button class="ch-btn" onclick="switchChapter('ch_soon')" style="opacity: 0.6;">19–23 розділи ⏳</button>
       </div>
 
       <!-- ВМІСТ 1 РОЗДІЛУ -->
@@ -1494,10 +1540,180 @@ body {
         </div>
       </div>
 
+      <!-- ВМІСТ 15 РОЗДІЛУ -->
+      <div id="ch15" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:#fff3ee; color:var(--clay); border-color:#fadbd8;">Розділ 15 • стор. 104–110</span>
+            <h3 class="ch-title">«Загублені шкарпетки»</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">🧦</div>
+            <div class="task-body">
+              <h4>Творче завдання: «Афіша гурту»</h4>
+              <p>Хлопці придумали назву гурту <strong>«Загублені шкарпетки»</strong>. Уяви, що вони готуються до свого першого концерту. Створи афішу цього виступу!</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">📌 На афіші обов'язково мають бути:</p>
+              <ul class="task-list">
+                <li>назва гурту;</li>
+                <li>незвичайний логотип;</li>
+                <li>дата й місце концерту;</li>
+                <li>короткий рекламний слоган, який зацікавить слухачів.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="talisman-wrap">
+            <div>
+              <label class="tk-label" for="ch15_band">🎸 Назва гурту</label>
+              <input type="text" class="form-input" id="ch15_band" maxlength="40" placeholder="Загублені шкарпетки" oninput="syncData('ch15_band', this.value)">
+              <label class="tk-label">🧦 Незвичайний логотип — обери значок:</label>
+              <div class="talisman-picker"><button type="button" class="tal-emoji-btn logo-btn" data-logo="🧦" aria-label="Логотип 🧦">🧦</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🎸" aria-label="Логотип 🎸">🎸</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🥁" aria-label="Логотип 🥁">🥁</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🎤" aria-label="Логотип 🎤">🎤</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="⚡" aria-label="Логотип ⚡">⚡</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🔥" aria-label="Логотип 🔥">🔥</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🌀" aria-label="Логотип 🌀">🌀</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="👽" aria-label="Логотип 👽">👽</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🐙" aria-label="Логотип 🐙">🐙</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🦖" aria-label="Логотип 🦖">🦖</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🌈" aria-label="Логотип 🌈">🌈</button><button type="button" class="tal-emoji-btn logo-btn" data-logo="🎾" aria-label="Логотип 🎾">🎾</button></div>
+              <input type="text" class="form-input" id="ch15_logo_desc" maxlength="100" placeholder="Опиши свій логотип: наприклад, шкарпетка в навушниках" oninput="syncData('ch15_logo_desc', this.value)" style="margin-top: 0;">
+              <div class="tk-two">
+                <div>
+                  <label class="tk-label" for="ch15_date">📅 Дата концерту</label>
+                  <input type="text" class="form-input" id="ch15_date" maxlength="40" placeholder="Наприклад: 1 червня, 17:00" oninput="syncData('ch15_date', this.value)">
+                </div>
+                <div>
+                  <label class="tk-label" for="ch15_place">📍 Місце концерту</label>
+                  <input type="text" class="form-input" id="ch15_place" maxlength="60" placeholder="Наприклад: шкільна актова зала" oninput="syncData('ch15_place', this.value)">
+                </div>
+              </div>
+              <label class="tk-label" for="ch15_slogan">📣 Рекламний слоган</label>
+              <input type="text" class="form-input" id="ch15_slogan" maxlength="80" placeholder="Коротко і так, щоб усі захотіли прийти!" oninput="syncData('ch15_slogan', this.value)">
+              <p class="tk-tip">🎨 Твоя афіша складається сама, поки ти заповнюєш поля. Можеш також намалювати її у паперовому читацькому щоденнику.</p>
+            </div>
+            <div class="gig-poster" aria-live="polite">
+              <div class="gp-top">✦ Перший концерт ✦</div>
+              <div class="gp-logo" id="gpLogo">❔</div>
+              <div class="gp-band" id="gpBand">Загублені шкарпетки</div>
+              <div class="gp-logo-desc" id="gpLogoDesc"></div>
+              <div class="gp-slogan" id="gpSlogan">«Тут буде ваш слоган»</div>
+              <div class="gp-info"><div id="gpDate">📅 Дата?</div><div id="gpPlace">📍 Місце?</div></div>
+              <div class="gp-ticket">ВХІД ВІЛЬНИЙ 🎟️</div>
+            </div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 15 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch15_mood" data-mood-text="🧦 Яка смішна назва гурту!">🧦</button><button class="ch-mood-btn" data-mood-target="ch15_mood" data-mood-text="🎸 Хочу на їхній концерт">🎸</button><button class="ch-mood-btn" data-mood-target="ch15_mood" data-mood-text="🐱 Пісня про кота — гарна ідея">🐱</button><button class="ch-mood-btn" data-mood-target="ch15_mood" data-mood-text="🤔 Цікаво, що буде далі">🤔</button></div>
+            <div class="mood-status" id="ch15_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВМІСТ 16 РОЗДІЛУ -->
+      <div id="ch16" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--sky-soft); color:var(--blue-dark); border-color:#cfe8f5;">Розділ 16 • стор. 111–117</span>
+            <h3 class="ch-title">«А якби мрія здійснилася?»</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">✉️</div>
+            <div class="task-body">
+              <h4>Творче завдання: «Лист у минуле»</h4>
+              <p>Павло Петрович колись мріяв стати художником, але так і не наважився серйозно займатися малюванням.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">💌 Уяви, що ти можеш написати лист маленькому Павлу Петровичу. Що б ти йому порадив? Чому важливо не відмовлятися від своєї мрії та працювати над її здійсненням?</p>
+              <p style="margin-top: 6px;">✍️ Напиши короткого листа <strong>(5–7 речень)</strong>.</p>
+            </div>
+          </div>
+          <div class="letter-paper">
+            <div class="lp-stamp" aria-hidden="true">🎨</div>
+            <div class="lp-to">Кому: маленькому Павлу Петровичу 🖌️</div>
+            <textarea class="lp-text" id="ch16_letter" rows="8" placeholder="Дорогий маленький Павлику! ..." oninput="syncData('ch16_letter', this.value)" aria-label="Текст листа"></textarea>
+            <div class="lp-foot">
+              <span class="lp-count" id="ch16Count">Речень: 0 із 5–7</span>
+              <label class="lp-sign">З повагою, <input type="text" id="ch16_sign" maxlength="40" placeholder="твоє ім'я" oninput="syncData('ch16_sign', this.value)"></label>
+            </div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 16 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch16_mood" data-mood-text="🐶 Такса — головна!">🐶</button><button class="ch-mood-btn" data-mood-target="ch16_mood" data-mood-text="🎨 Шкода, що тренер покинув малювання">🎨</button><button class="ch-mood-btn" data-mood-target="ch16_mood" data-mood-text="🌟 Мрії треба здійснювати">🌟</button><button class="ch-mood-btn" data-mood-target="ch16_mood" data-mood-text="🎾 Сєня спробує теніс?">🎾</button></div>
+            <div class="mood-status" id="ch16_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВМІСТ 17 РОЗДІЛУ -->
+      <div id="ch17" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--green-soft); color:var(--lime-dark); border-color:#d4efdf;">Розділ 17 • стор. 118–123</span>
+            <h3 class="ch-title">«Усе добре?»</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">🤗</div>
+            <div class="task-body">
+              <h4>Творче завдання: «Я бачу, що тобі непросто»</h4>
+              <p>Уяви, що ти помітив, що твій друг останнім часом засмучений або чимось стурбований, але він не хоче про це говорити.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">💚 Створи невеличку пам'ятку з 5 порад: як підтримати друга, не нав'язуючись, не ображаючи його та не змушуючи розповідати про те, до чого він ще не готовий.</p>
+              <p style="margin-top: 6px;">🖼️ Можна оформити її як мініплакат із назвою <strong>«Як бути поруч»</strong>.</p>
+            </div>
+          </div>
+          <div class="care-poster">
+            <div class="cp-title">💛 Як бути поруч 💛</div>
+            <ol class="cp-list">
+              <li><span class="cp-num" style="--cc:#e76f51;">1</span><input type="text" class="form-input" id="ch17_t1" maxlength="120" placeholder="Порада 1: наприклад, просто посидь поруч" oninput="syncData('ch17_t1', this.value)" aria-label="Порада 1"></li>
+              <li><span class="cp-num" style="--cc:#f4a261;">2</span><input type="text" class="form-input" id="ch17_t2" maxlength="120" placeholder="Порада 2" oninput="syncData('ch17_t2', this.value)" aria-label="Порада 2"></li>
+              <li><span class="cp-num" style="--cc:#6a994e;">3</span><input type="text" class="form-input" id="ch17_t3" maxlength="120" placeholder="Порада 3" oninput="syncData('ch17_t3', this.value)" aria-label="Порада 3"></li>
+              <li><span class="cp-num" style="--cc:#3a86c8;">4</span><input type="text" class="form-input" id="ch17_t4" maxlength="120" placeholder="Порада 4" oninput="syncData('ch17_t4', this.value)" aria-label="Порада 4"></li>
+              <li><span class="cp-num" style="--cc:#9b6fb3;">5</span><input type="text" class="form-input" id="ch17_t5" maxlength="120" placeholder="Порада 5" oninput="syncData('ch17_t5', this.value)" aria-label="Порада 5"></li>
+            </ol>
+            <div class="cp-foot" id="ch17Done">Заповнено порад: 0 з 5</div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 17 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch17_mood" data-mood-text="🎶 Аліна пише слова до пісні!">🎶</button><button class="ch-mood-btn" data-mood-target="ch17_mood" data-mood-text="😮 Тренер почав давати поради">😮</button><button class="ch-mood-btn" data-mood-target="ch17_mood" data-mood-text="🤗 Важливо бути поруч">🤗</button><button class="ch-mood-btn" data-mood-target="ch17_mood" data-mood-text="💭 Є над чим подумати">💭</button></div>
+            <div class="mood-status" id="ch17_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВМІСТ 18 РОЗДІЛУ -->
+      <div id="ch18" class="chapter-content">
+        <div class="card ch-card">
+          <div class="ch-header">
+            <span class="ch-badge" style="background:var(--sun-soft); color:#a0700a; border-color:#f6e2a8;">Розділ 18 • стор. 124–129</span>
+            <h3 class="ch-title">«Літо на горизонті»</h3>
+          </div>
+          <div class="task-box">
+            <div class="task-icon">☀️</div>
+            <div class="task-body">
+              <h4>Творче завдання: «100 справ на літо»</h4>
+              <p>Уяви, що попереду цілих три місяці канікул! Створи власний список із 7 справ, які ти мрієш здійснити цього літа.</p>
+              <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">⚠️ Але є умова: серед них обов'язково мають бути:</p>
+              <ul class="task-list">
+                <li>одна пригода;</li>
+                <li>одна добра справа;</li>
+                <li>щось нове, чого ти ще ніколи не пробував;</li>
+                <li>щось, що можна зробити разом із друзями.</li>
+              </ul>
+              <p style="margin-top: 8px;">🎨 Прикрась свій список малюнками або маленькими символами.</p>
+            </div>
+          </div>
+          <div class="summer-list">
+            <div class="sl-title">☀️ Мої справи на літо ☀️</div>
+            <p class="sl-hint">Натискай на значок біля справи, щоб змінити його 👆</p>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="1" aria-label="Змінити значок справи 1">🏕️</button><div class="sl-field"><span class="sl-tag" style="--st:#e76f51;">🧭 Пригода</span><input type="text" class="form-input" id="ch18_d1" maxlength="100" placeholder="Наприклад: піти в похід з наметом" oninput="syncData('ch18_d1', this.value)" aria-label="Пригода"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="2" aria-label="Змінити значок справи 2">💝</button><div class="sl-field"><span class="sl-tag" style="--st:#6a994e;">💚 Добра справа</span><input type="text" class="form-input" id="ch18_d2" maxlength="100" placeholder="Наприклад: допомогти бабусі на городі" oninput="syncData('ch18_d2', this.value)" aria-label="Добра справа"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="3" aria-label="Змінити значок справи 3">✨</button><div class="sl-field"><span class="sl-tag" style="--st:#3a86c8;">🆕 Щось нове</span><input type="text" class="form-input" id="ch18_d3" maxlength="100" placeholder="Те, чого ти ще ніколи не пробував" oninput="syncData('ch18_d3', this.value)" aria-label="Щось нове"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="4" aria-label="Змінити значок справи 4">🤝</button><div class="sl-field"><span class="sl-tag" style="--st:#9b6fb3;">👫 Разом із друзями</span><input type="text" class="form-input" id="ch18_d4" maxlength="100" placeholder="Наприклад: влаштувати пікнік із друзями" oninput="syncData('ch18_d4', this.value)" aria-label="Разом із друзями"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="5" aria-label="Змінити значок справи 5">🍉</button><div class="sl-field"><span class="sl-tag" style="--st:#f4a261;">⭐ Моя справа</span><input type="text" class="form-input" id="ch18_d5" maxlength="100" placeholder="Справа 5" oninput="syncData('ch18_d5', this.value)" aria-label="Справа 5"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="6" aria-label="Змінити значок справи 6">🌊</button><div class="sl-field"><span class="sl-tag" style="--st:#f4a261;">⭐ Моя справа</span><input type="text" class="form-input" id="ch18_d6" maxlength="100" placeholder="Справа 6" oninput="syncData('ch18_d6', this.value)" aria-label="Справа 6"></div></div>
+            <div class="sl-row"><button type="button" class="sl-icon" data-sum-icon="7" aria-label="Змінити значок справи 7">🚲</button><div class="sl-field"><span class="sl-tag" style="--st:#f4a261;">⭐ Моя справа</span><input type="text" class="form-input" id="ch18_d7" maxlength="100" placeholder="Справа 7" oninput="syncData('ch18_d7', this.value)" aria-label="Справа 7"></div></div>
+            <div class="sl-foot" id="ch18Done">Записано справ: 0 з 7</div>
+          </div>
+          <div class="mood-box">
+            <div class="mood-title">Твій настрій після 18 розділу:</div>
+            <div class="mood-emojis"><button class="ch-mood-btn" data-mood-target="ch18_mood" data-mood-text="☀️ Хочу вже літо!">☀️</button><button class="ch-mood-btn" data-mood-target="ch18_mood" data-mood-text="🎤 Більше не треба сваритися за мікрофон">🎤</button><button class="ch-mood-btn" data-mood-target="ch18_mood" data-mood-text="📚 Навчатися разом — весело">📚</button><button class="ch-mood-btn" data-mood-target="ch18_mood" data-mood-text="🎶 Пісня про літо — супер">🎶</button></div>
+            <div class="mood-status" id="ch18_mood">Обери настрій смайликом ☝️</div>
+          </div>
+        </div>
+      </div>
+
       <div id="ch_soon" class="chapter-content">
         <div class="card" style="text-align: center; padding: 40px 20px;">
           <div style="font-size: 3rem; margin-bottom: 10px;">📖</div>
-          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (15–23)</h3>
+          <h3 style="color: var(--petrol); margin-bottom: 8px;">Наступні розділи (19–23)</h3>
           <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
             Ми відкриваємо нові завдання поступово на кожній зустрічі читацького клубу. Читайте далі разом із нами!
           </p>
@@ -1565,6 +1781,22 @@ body {
             <div class="entry-card">
               <h5>👗 Моя колекція (Розділ 14):</h5>
               <div class="entry-text" id="diary_ch14"><span class="entry-empty">Твій образ з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🧦 Афіша гурту (Розділ 15):</h5>
+              <div class="entry-text" id="diary_ch15"><span class="entry-empty">Твоя афіша з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>✉️ Лист у минуле (Розділ 16):</h5>
+              <div class="entry-text" id="diary_ch16"><span class="entry-empty">Твій лист з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🤗 Як бути поруч (Розділ 17):</h5>
+              <div class="entry-text" id="diary_ch17"><span class="entry-empty">Твоя пам'ятка з'явиться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>☀️ Справи на літо (Розділ 18):</h5>
+              <div class="entry-text" id="diary_ch18"><span class="entry-empty">Твій список з'явиться тут після заповнення у "Маршруті"...</span></div>
             </div>
             <div class="entry-card">
               <h5>✨ Мої ідеї та роздуми про книгу:</h5>
@@ -1889,13 +2121,16 @@ body {
     let diaryData = {
       ch1_dislike: '', friend_sasha: '', friend_misha: '', friend_andryukha: '', friend_danko: '',
       ch3_sacrifice: '', general_review: '', band_name: '', cheer_slogan: '', student_name: '',
-      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '', ch11_mood: '', ch12_mood: '', ch13_mood: '', ch14_mood: '',
+      ch1_mood: '', ch2_mood: '', ch3_mood: '', ch4_mood: '', ch5_mood: '', ch6_mood: '', ch7_mood: '', ch8_mood: '', ch9_mood: '', ch10_mood: '', ch11_mood: '', ch12_mood: '', ch13_mood: '', ch14_mood: '', ch15_mood: '', ch16_mood: '', ch17_mood: '', ch18_mood: '',
       ch5_reflection: '', ch6_reflection: '', ch7_reflection: '', ch8_reflection: '',
       ch8_song_happy: '', ch8_why_happy: '', ch8_song_dance: '', ch8_why_dance: '', ch8_song_dedicate: '', ch8_why_dedicate: '',
       ch9_comic_title: '', ch9_s1: '', ch9_f1: '', ch9_s2: '', ch9_f2: '', ch9_s3: '', ch9_f3: '', ch9_s4: '', ch9_f4: '',
       ch10_tal_emoji: '', ch10_tal_name: '', ch10_tal_power: '', ch10_tal_help: '',
       ch11_pizza: null,
       ch12_song_title: '', ch12_l1: '', ch12_l2: '', ch12_l3: '', ch12_l4: '', ch12_rhyme: '', ch13_m1_name: '', ch13_m1_eff: '', ch13_m2_name: '', ch13_m2_eff: '', ch13_m3_name: '', ch13_m3_eff: '', ch13_m4_name: '', ch13_m4_eff: '', ch13_m5_name: '', ch13_m5_eff: '', ch13_instr: '', ch14_coll: '', ch14_clothes: '', ch14_shoes: '', ch14_acc: '', ch14_symbol: '', ch14_emblem: '', ch14_event: '',
+      ch15_band: '', ch15_logo: '', ch15_logo_desc: '', ch15_date: '', ch15_place: '', ch15_slogan: '', ch16_letter: '', ch16_sign: '',
+      ch17_t1: '', ch17_t2: '', ch17_t3: '', ch17_t4: '', ch17_t5: '',
+      ch18_d1: '', ch18_d2: '', ch18_d3: '', ch18_d4: '', ch18_d5: '', ch18_d6: '', ch18_d7: '', ch18_icons: '',
       quiz_unlocked: 1, poll_choice: ''
     };
     const DIARY_DEFAULTS = Object.assign({}, diaryData);
@@ -2113,6 +2348,47 @@ body {
       }
     }
 
+    const SUMMER_ICONS = ['🏕️', '⛺', '🎣', '🗺️', '💝', '🌻', '🐶', '✨', '🎨', '🎸', '🤝', '⚽', '🎾', '🍉', '🍦', '🌊', '🏊', '🚲', '🦋', '🌈', '⭐', '📚'];
+    const SUMMER_DEFAULT_ICONS = ['🏕️', '💝', '✨', '🤝', '🍉', '🌊', '🚲'];
+    function summerIcons() {
+      const saved = String(diaryData.ch18_icons || '').split('|');
+      return SUMMER_DEFAULT_ICONS.map((d, i) => (saved[i] && SUMMER_ICONS.includes(saved[i])) ? saved[i] : d);
+    }
+    function countSentences(text) {
+      return String(text || '').split(/[.!?…]+/).filter(part => /[A-Za-zА-Яа-яЇїІіЄєҐґ]/.test(part)).length;
+    }
+    function renderCh15to18Previews() {
+      const t = (v) => (v || '').trim();
+      const gpBand = document.getElementById('gpBand');
+      if (gpBand) {
+        gpBand.textContent = t(diaryData.ch15_band) || 'Загублені шкарпетки';
+        document.getElementById('gpLogo').textContent = diaryData.ch15_logo || '❔';
+        document.getElementById('gpLogoDesc').textContent = t(diaryData.ch15_logo_desc);
+        document.getElementById('gpSlogan').textContent = t(diaryData.ch15_slogan) ? `«${t(diaryData.ch15_slogan)}»` : '«Тут буде ваш слоган»';
+        document.getElementById('gpDate').textContent = '📅 ' + (t(diaryData.ch15_date) || 'Дата?');
+        document.getElementById('gpPlace').textContent = '📍 ' + (t(diaryData.ch15_place) || 'Місце?');
+        document.querySelectorAll('.logo-btn').forEach(b => b.classList.toggle('selected', b.dataset.logo === diaryData.ch15_logo));
+      }
+      const cnt = document.getElementById('ch16Count');
+      if (cnt) {
+        const n = countSentences(diaryData.ch16_letter);
+        cnt.textContent = n >= 5 && n <= 7 ? `Речень: ${n} — чудово! ✅` : n > 7 ? `Речень: ${n} — спробуй коротше (5–7)` : `Речень: ${n} із 5–7`;
+        cnt.classList.toggle('ok', n >= 5 && n <= 7);
+      }
+      const d17 = document.getElementById('ch17Done');
+      if (d17) {
+        const n = [1, 2, 3, 4, 5].filter(i => t(diaryData['ch17_t' + i])).length;
+        d17.textContent = n === 5 ? 'Усі 5 порад готові! Тепер ти знаєш, як бути поруч 💛' : `Заповнено порад: ${n} з 5`;
+      }
+      const d18 = document.getElementById('ch18Done');
+      if (d18) {
+        const n = [1, 2, 3, 4, 5, 6, 7].filter(i => t(diaryData['ch18_d' + i])).length;
+        d18.textContent = n === 7 ? 'Усі 7 справ записано! Гарного літа ☀️' : `Записано справ: ${n} з 7`;
+        const icons = summerIcons();
+        document.querySelectorAll('[data-sum-icon]').forEach(b => { b.textContent = icons[Number(b.dataset.sumIcon) - 1]; });
+      }
+    }
+
     function renderTalismanPreview() {
       const icon = document.getElementById('talPreviewIcon'); if (!icon) return;
       icon.textContent = diaryData.ch10_tal_emoji || '❔';
@@ -2267,6 +2543,7 @@ body {
       }
       renderTalismanPreview();
       renderCh12to14Previews();
+      renderCh15to18Previews();
 
       const MED_TYPES = ['від розчарування', 'від злості', 'від невпевненості', 'від бажання все кинути', 'для усмішки'];
       const fillEntry = (id, parts, emptyText) => {
@@ -2292,6 +2569,19 @@ body {
         tt(diaryData.ch14_symbol) && `🍀 ${escapeHtml(tt(diaryData.ch14_symbol))}`,
         tt(diaryData.ch14_event) && `🏆 ${escapeHtml(tt(diaryData.ch14_event))}`
       ], 'Твій образ з\'явиться тут після заповнення у "Маршруті"...');
+      fillEntry('diary_ch15', [
+        `<strong>${escapeHtml((diaryData.ch15_logo ? diaryData.ch15_logo + ' ' : '') + (tt(diaryData.ch15_band) || 'Загублені шкарпетки'))}</strong>`,
+        tt(diaryData.ch15_logo_desc) && `🎨 Логотип: ${escapeHtml(tt(diaryData.ch15_logo_desc))}`,
+        (tt(diaryData.ch15_date) || tt(diaryData.ch15_place)) && `📅 ${escapeHtml([tt(diaryData.ch15_date), tt(diaryData.ch15_place)].filter(Boolean).join(' • '))}`,
+        tt(diaryData.ch15_slogan) && `📣 «${escapeHtml(tt(diaryData.ch15_slogan))}»`
+      ].filter((v, i) => i > 0 ? v : (diaryData.ch15_logo || tt(diaryData.ch15_band) || tt(diaryData.ch15_logo_desc) || tt(diaryData.ch15_date) || tt(diaryData.ch15_place) || tt(diaryData.ch15_slogan)) && v), 'Твоя афіша з\'явиться тут після заповнення у "Маршруті"...');
+      fillEntry('diary_ch16', [
+        tt(diaryData.ch16_letter) && escapeHtml(tt(diaryData.ch16_letter)).replace(/\n/g, '<br>'),
+        tt(diaryData.ch16_letter) && tt(diaryData.ch16_sign) && `<em>З повагою, ${escapeHtml(tt(diaryData.ch16_sign))}</em>`
+      ], 'Твій лист з\'явиться тут після заповнення у "Маршруті"...');
+      fillEntry('diary_ch17', [1, 2, 3, 4, 5].map(i => tt(diaryData['ch17_t' + i]) && `${i}. ${escapeHtml(tt(diaryData['ch17_t' + i]))}`), 'Твоя пам\'ятка з\'явиться тут після заповнення у "Маршруті"...');
+      const sIcons = summerIcons();
+      fillEntry('diary_ch18', [1, 2, 3, 4, 5, 6, 7].map(i => tt(diaryData['ch18_d' + i]) && `${sIcons[i - 1]} ${escapeHtml(tt(diaryData['ch18_d' + i]))}`), 'Твій список з\'явиться тут після заповнення у "Маршруті"...');
 
       const d11 = document.getElementById('diary_ch11');
       if (d11) {
@@ -2916,6 +3206,26 @@ ${['Ліки від розчарування', 'Ліки від злості', '
 Подія: ${diaryData.ch14_event || 'Не заповнено'}
 Настрій: ${diaryData.ch14_mood || 'Не відзначено'}
 
+[РОЗДІЛ 15. «ЗАГУБЛЕНІ ШКАРПЕТКИ» — АФІША ГУРТУ]
+Назва гурту: ${diaryData.ch15_band || 'Загублені шкарпетки'}
+- Логотип: ${[diaryData.ch15_logo, diaryData.ch15_logo_desc].filter(Boolean).join(' ') || '-'}
+- Дата: ${diaryData.ch15_date || '-'}
+- Місце: ${diaryData.ch15_place || '-'}
+- Слоган: ${diaryData.ch15_slogan || '-'}
+Настрій: ${diaryData.ch15_mood || 'Не відзначено'}
+
+[РОЗДІЛ 16. «А ЯКБИ МРІЯ ЗДІЙСНИЛАСЯ?» — ЛИСТ У МИНУЛЕ]
+${diaryData.ch16_letter || 'Не заповнено'}${diaryData.ch16_sign ? '\nЗ повагою, ' + diaryData.ch16_sign : ''}
+Настрій: ${diaryData.ch16_mood || 'Не відзначено'}
+
+[РОЗДІЛ 17. «УСЕ ДОБРЕ?» — ЯК БУТИ ПОРУЧ]
+${[1, 2, 3, 4, 5].map(i => `${i}. ${diaryData['ch17_t' + i] || '-'}`).join('\n')}
+Настрій: ${diaryData.ch17_mood || 'Не відзначено'}
+
+[РОЗДІЛ 18. «ЛІТО НА ГОРИЗОНТІ» — СПРАВИ НА ЛІТО]
+${['Пригода', 'Добра справа', 'Щось нове', 'Разом із друзями', 'Моя справа', 'Моя справа', 'Моя справа'].map((lbl, i) => `${summerIcons()[i]} ${lbl}: ${diaryData['ch18_d' + (i + 1)] || '-'}`).join('\n')}
+Настрій: ${diaryData.ch18_mood || 'Не відзначено'}
+
 [МОЇ ДУМКИ ТА ТВОРЧІСТЬ]
 - Головна думка: ${diaryData.general_review || 'Не заповнено'}
 - Назва для рок-гурту: ${diaryData.band_name || 'Не заповнено'}
@@ -2999,7 +3309,10 @@ ${EXPORT_MARKER}${payload}
       ch9_comic_title: 'ch9_comic_title', ch9_s1: 'ch9_s1', ch9_f1: 'ch9_f1', ch9_s2: 'ch9_s2', ch9_f2: 'ch9_f2',
       ch9_s3: 'ch9_s3', ch9_f3: 'ch9_f3', ch9_s4: 'ch9_s4', ch9_f4: 'ch9_f4',
       ch10_tal_name: 'ch10_tal_name', ch10_tal_power: 'ch10_tal_power', ch10_tal_help: 'ch10_tal_help',
-      ch12_band: 'band_name', ch12_song_title: 'ch12_song_title', ch12_l1: 'ch12_l1', ch12_l2: 'ch12_l2', ch12_l3: 'ch12_l3', ch12_l4: 'ch12_l4', ch12_rhyme: 'ch12_rhyme', ch13_m1_name: 'ch13_m1_name', ch13_m1_eff: 'ch13_m1_eff', ch13_m2_name: 'ch13_m2_name', ch13_m2_eff: 'ch13_m2_eff', ch13_m3_name: 'ch13_m3_name', ch13_m3_eff: 'ch13_m3_eff', ch13_m4_name: 'ch13_m4_name', ch13_m4_eff: 'ch13_m4_eff', ch13_m5_name: 'ch13_m5_name', ch13_m5_eff: 'ch13_m5_eff', ch13_instr: 'ch13_instr', ch14_coll: 'ch14_coll', ch14_clothes: 'ch14_clothes', ch14_shoes: 'ch14_shoes', ch14_acc: 'ch14_acc', ch14_symbol: 'ch14_symbol', ch14_event: 'ch14_event'
+      ch12_band: 'band_name', ch12_song_title: 'ch12_song_title', ch12_l1: 'ch12_l1', ch12_l2: 'ch12_l2', ch12_l3: 'ch12_l3', ch12_l4: 'ch12_l4', ch12_rhyme: 'ch12_rhyme', ch13_m1_name: 'ch13_m1_name', ch13_m1_eff: 'ch13_m1_eff', ch13_m2_name: 'ch13_m2_name', ch13_m2_eff: 'ch13_m2_eff', ch13_m3_name: 'ch13_m3_name', ch13_m3_eff: 'ch13_m3_eff', ch13_m4_name: 'ch13_m4_name', ch13_m4_eff: 'ch13_m4_eff', ch13_m5_name: 'ch13_m5_name', ch13_m5_eff: 'ch13_m5_eff', ch13_instr: 'ch13_instr', ch14_coll: 'ch14_coll', ch14_clothes: 'ch14_clothes', ch14_shoes: 'ch14_shoes', ch14_acc: 'ch14_acc', ch14_symbol: 'ch14_symbol', ch14_event: 'ch14_event',
+      ch15_band: 'ch15_band', ch15_logo_desc: 'ch15_logo_desc', ch15_date: 'ch15_date', ch15_place: 'ch15_place', ch15_slogan: 'ch15_slogan', ch16_letter: 'ch16_letter', ch16_sign: 'ch16_sign',
+      ch17_t1: 'ch17_t1', ch17_t2: 'ch17_t2', ch17_t3: 'ch17_t3', ch17_t4: 'ch17_t4', ch17_t5: 'ch17_t5',
+      ch18_d1: 'ch18_d1', ch18_d2: 'ch18_d2', ch18_d3: 'ch18_d3', ch18_d4: 'ch18_d4', ch18_d5: 'ch18_d5', ch18_d6: 'ch18_d6', ch18_d7: 'ch18_d7'
     };
 
     function loadSavedData() {
@@ -3015,7 +3328,7 @@ ${EXPORT_MARKER}${payload}
 
     function applyStateToUI() {
       Object.entries(FIELD_MAP).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = diaryData[key] || ''; });
-      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood', 'ch11_mood', 'ch12_mood', 'ch13_mood', 'ch14_mood'].forEach(key => {
+      ['ch1_mood', 'ch2_mood', 'ch3_mood', 'ch4_mood', 'ch5_mood', 'ch6_mood', 'ch7_mood', 'ch8_mood', 'ch9_mood', 'ch10_mood', 'ch11_mood', 'ch12_mood', 'ch13_mood', 'ch14_mood', 'ch15_mood', 'ch16_mood', 'ch17_mood', 'ch18_mood'].forEach(key => {
         const statusEl = document.getElementById(key); if (statusEl) statusEl.textContent = diaryData[key] || 'Обери настрій смайликом ☝️';
         document.querySelectorAll(`.ch-mood-btn[data-mood-target="${key}"]`).forEach(b => {
           b.classList.toggle('active-mood', !!diaryData[key] && b.dataset.moodText === diaryData[key]);
@@ -3045,6 +3358,17 @@ ${EXPORT_MARKER}${payload}
 
       document.querySelectorAll('[data-emblem]').forEach(btn => {
         btn.addEventListener('click', function() { syncData('ch14_emblem', this.dataset.emblem); });
+      });
+
+      document.querySelectorAll('[data-logo]').forEach(btn => {
+        btn.addEventListener('click', function() { syncData('ch15_logo', this.dataset.logo); });
+      });
+      document.querySelectorAll('[data-sum-icon]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const idx = Number(this.dataset.sumIcon) - 1; const icons = summerIcons();
+          icons[idx] = SUMMER_ICONS[(SUMMER_ICONS.indexOf(icons[idx]) + 1) % SUMMER_ICONS.length];
+          syncData('ch18_icons', icons.join('|'));
+        });
       });
 
       document.querySelectorAll('[data-tal-emoji]').forEach(btn => {
