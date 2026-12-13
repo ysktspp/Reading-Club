@@ -8,6 +8,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <meta name="theme-color" content="#264653">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Читацький клуб">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -701,6 +706,7 @@ body {
         <button class="nav-btn" data-tab-target="dictionary">📚 Словник</button>
         <button class="nav-btn" data-tab-target="thoughts">💭 Мої думки</button>
         <a href="game.html" class="nav-btn" style="text-decoration: none; display: inline-flex; align-items: center;">🎾 Гра</a>
+        <button class="nav-btn" id="installAppBtn" type="button" hidden style="color: var(--clay);">📲 Встановити</button>
       </div>
     </nav>
   </header>
@@ -1917,6 +1923,40 @@ body {
     function escapeHtml(str) { return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
     let toastTimer = null;
+    // ================= ДОДАТОК (PWA) =================
+    let deferredInstallPrompt = null;
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+    function isIOSDevice() {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+    function initInstallApp() {
+      const btn = document.getElementById('installAppBtn');
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+      if (!btn || isStandaloneApp()) return;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); deferredInstallPrompt = e; btn.hidden = false;
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null; btn.hidden = true; showToast('🎉 «Читацький клуб» встановлено на пристрій!');
+      });
+      if (isIOSDevice()) btn.hidden = false;
+      btn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try { await deferredInstallPrompt.userChoice; } catch (e) {}
+          deferredInstallPrompt = null; btn.hidden = true;
+        } else if (isIOSDevice()) {
+          alert('Щоб встановити «Читацький клуб» на iPhone чи iPad:\n\n1. Відкрийте сайт у Safari.\n2. Натисніть кнопку «Поділитися» (квадрат зі стрілкою вгору).\n3. Оберіть «На початковий екран».\n4. Натисніть «Додати».');
+        } else {
+          alert('Відкрийте меню браузера (⋮) і оберіть «Встановити додаток» або «Додати на головний екран».');
+        }
+      });
+    }
+
     function showToast(message) {
       const el = document.getElementById('toast');
       if (!el) return;
@@ -2974,6 +3014,7 @@ ${EXPORT_MARKER}${payload}
 
       document.querySelectorAll('[data-quiz-level]').forEach(btn => { btn.addEventListener('click', function() { switchQuizLevel(this.dataset.quizLevel); }); });
       initTeacherPanel();
+      initInstallApp();
       document.getElementById('btn_export_diary')?.addEventListener('click', exportDiaryFile);
       document.getElementById('importFileInput')?.addEventListener('change', function() { importDiaryFile(this.files && this.files[0]); this.value = ''; });
 
