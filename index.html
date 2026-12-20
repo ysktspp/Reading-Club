@@ -1858,6 +1858,7 @@ body {
             <option value="19">Розділ 19</option>
             <option value="20">Розділ 20</option>
             <option value="21">Розділ 21</option>
+            <option value="22">Розділ 22</option>
           </select>
           <button type="button" class="tp-btn" id="teacherOpenBtn">Відкрити до цього розділу</button>
           <button type="button" class="tp-btn ghost" id="teacherAllBtn">Відкрити всі</button>
@@ -1888,7 +1889,8 @@ body {
         <button class="quiz-level-btn locked" id="btn_quiz_ch19" data-quiz-level="quiz_ch19">🔒 Розділ 19 (Заблоковано)</button>
         <button class="quiz-level-btn locked" id="btn_quiz_ch20" data-quiz-level="quiz_ch20">🔒 Розділ 20 (Заблоковано)</button>
         <button class="quiz-level-btn locked" id="btn_quiz_ch21" data-quiz-level="quiz_ch21">🔒 Розділ 21 (Заблоковано)</button>
-        <button class="quiz-level-btn locked" id="btn_quiz_soon" onclick="alert('Наступні розділи відкриються згодом!')">🔒 Розділи 22-23 (Скоро)</button>
+        <button class="quiz-level-btn locked" id="btn_quiz_ch22" data-quiz-level="quiz_ch22">🔒 Розділ 22 (Заблоковано)</button>
+        <button class="quiz-level-btn locked" id="btn_quiz_soon" onclick="alert('Наступні розділи відкриються згодом!')">🔒 Розділ 23 (Скоро)</button>
       </div>
 
       <div id="quiz_ch1" class="quiz-stage active"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch1" style="width: 0%;"></div></div><div id="container_ch1"></div></div></div>
@@ -1912,6 +1914,7 @@ body {
       <div id="quiz_ch19" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch19" style="width: 0%;"></div></div><div id="container_ch19"></div></div></div>
       <div id="quiz_ch20" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch20" style="width: 0%;"></div></div><div id="container_ch20"></div></div></div>
       <div id="quiz_ch21" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch21" style="width: 0%;"></div></div><div id="container_ch21"></div></div></div>
+      <div id="quiz_ch22" class="quiz-stage"><div class="card"><div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress_ch22" style="width: 0%;"></div></div><div id="container_ch22"></div></div></div>
     </section>
 
     <!-- ================= 5. РОЗДІЛ: СЛОВНИК ================= -->
@@ -2760,9 +2763,17 @@ body {
       { q: "3. Чи зміг тато врешті приїхати до Аліни на кубок?", opts: ["Ні, він так і не приїхав", "Він дивився гру по відео", "Приїхав лише на нагородження", "Так, він чекав на неї в коридорі"], correct: 3 }
     ];
 
+    const quizCh22Data = [
+      { q: "1. Чому Аліна так сильно нервувала?", opts: ["Бо забула ракетку вдома", "Бо після двох матчів рахунок між командами був рівний і тепер усе залежало від неї", "Бо вперше грала перед телекамерами", "Бо суперниця була старшою на три роки"], correct: 1 },
+      { q: "2. Що було написано на плакаті мами й тата?", opts: ["«АЛІНА — ЧЕМПІОНКА!»", "«МИ З ТОБОЮ, ДОНЕЧКО!»", "«АЛІНУСЬКО, ВПЕРЕД!»", "«ПЕРША РАКЕТКА — ЦЕ ТИ!»"], correct: 2 },
+      { q: "3. Як звали кішку Аліниної бабусі?", opts: ["Фіфі", "Мурка", "Пушинка", "Мася"], correct: 0 },
+      { q: "4. Які удари Аліні не вдавалося відбивати?", opts: ["Сильні подачі", "Смеші", "Свічки", "Слайси"], correct: 3 },
+      { q: "5. Що порадив тренер?", opts: ["Подавати якомога сильніше", "Частіше виходити до сітки", "Грати не в ритмі суперниці, а у власному", "Не думати про рахунок і просто розважатися"], correct: 2 }
+    ];
+
     const QUIZ_KEY = 'persha_raketka_quiz';
-    const MAX_QUIZ_LEVEL = 21;
-    let quizAnswers = { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {}, ch7: {}, ch8: {}, ch9: {}, ch10: {}, ch11: {}, ch12: {}, ch13: {}, ch14: {}, ch15: {}, ch16: {}, ch17: {}, ch18: {}, ch19: {}, ch20: {}, ch21: {} };
+    const MAX_QUIZ_LEVEL = 22;
+    let quizAnswers = { ch1: {}, ch2: {}, ch3: {}, ch4: {}, ch5: {}, ch6: {}, ch7: {}, ch8: {}, ch9: {}, ch10: {}, ch11: {}, ch12: {}, ch13: {}, ch14: {}, ch15: {}, ch16: {}, ch17: {}, ch18: {}, ch19: {}, ch20: {}, ch21: {}, ch22: {} };
 
     const quizConfig = {
       ch1: { level: 1, data: quizCh1Data, container: 'container_ch1', progress: 'progress_ch1' },
@@ -2785,7 +2796,8 @@ body {
       ch18: { level: 18, data: quizCh18Data, container: 'container_ch18', progress: 'progress_ch18' },
       ch19: { level: 19, data: quizCh19Data, container: 'container_ch19', progress: 'progress_ch19' },
       ch20: { level: 20, data: quizCh20Data, container: 'container_ch20', progress: 'progress_ch20' },
-      ch21: { level: 21, data: quizCh21Data, container: 'container_ch21', progress: 'progress_ch21' }
+      ch21: { level: 21, data: quizCh21Data, container: 'container_ch21', progress: 'progress_ch21' },
+      ch22: { level: 22, data: quizCh22Data, container: 'container_ch22', progress: 'progress_ch22' }
     };
 
     function cleanQuizAnswers(obj, total) {
@@ -2952,7 +2964,7 @@ body {
       4: '🎨 Розділ 4 (6 питань)', 5: '🎾 Розділ 5 (5 питань)', 6: '🎸 Розділ 6 (5 питань)',
       7: '🎾 Розділ 7 (4 питання)', 8: '🎸 Розділ 8 (4 питання)',
       9: '🎸 Розділ 9 (5 питань)', 10: '🎾 Розділ 10 (5 питань)',
-      11: '🥁 Розділ 11 (5 питань)', 12: '🎾 Розділ 12 (4 питання)', 13: '🎸 Розділ 13 (5 питань)', 14: '🛍️ Розділ 14 (4 питання)', 15: '🎸 Розділ 15 (4 питання)', 16: '🐶 Розділ 16 (5 питань)', 17: '🎾 Розділ 17 (2 питання)', 18: '🎤 Розділ 18 (4 питання)', 19: '🏆 Розділ 19 (5 питань)', 20: '🎾 Розділ 20 (4 питання)', 21: '👨‍👧 Розділ 21 (3 питання)'
+      11: '🥁 Розділ 11 (5 питань)', 12: '🎾 Розділ 12 (4 питання)', 13: '🎸 Розділ 13 (5 питань)', 14: '🛍️ Розділ 14 (4 питання)', 15: '🎸 Розділ 15 (4 питання)', 16: '🐶 Розділ 16 (5 питань)', 17: '🎾 Розділ 17 (2 питання)', 18: '🎤 Розділ 18 (4 питання)', 19: '🏆 Розділ 19 (5 питань)', 20: '🎾 Розділ 20 (4 питання)', 21: '👨‍👧 Розділ 21 (3 питання)', 22: '🔥 Розділ 22 (5 питань)'
     };
 
     function refreshQuizLocks() {
