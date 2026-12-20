@@ -442,6 +442,25 @@ body {
     @media (max-width: 720px) { .candy-wrap, .fan-poster, .trophy { position: relative; top: 0; order: -1; } }
     @media (max-width: 520px) { .cb-words { grid-template-columns: 1fr; } .cb-shout { font-size: 1.25rem; } }
 
+
+    /* Фінал книжки: золота ракетка після останнього питання 23 розділу */
+    .finale { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 40%, rgba(38,70,83,0.93), rgba(16,30,36,0.98)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.5s ease; overflow: hidden; }
+    .finale.show { opacity: 1; }
+    .finale-card { position: relative; z-index: 2; text-align: center; max-width: 440px; color: #fff; transform: scale(0.6) translateY(40px); transition: transform 0.9s cubic-bezier(.2,1.4,.4,1); }
+    .finale.show .finale-card { transform: none; }
+    .finale-trophy { width: min(230px, 55vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 0 28px rgba(255,209,102,0.65)); animation: finaleFloat 3.2s ease-in-out 1s infinite; }
+    .finale-glow { position: absolute; left: 50%; top: 32%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255,209,102,0.0), rgba(255,209,102,0.35), rgba(255,209,102,0.0) 20%, rgba(255,209,102,0.3) 35%, rgba(255,209,102,0) 50%, rgba(255,209,102,0.3) 65%, rgba(255,209,102,0) 80%, rgba(255,209,102,0.35)); animation: finaleSpin 14s linear infinite; z-index: -1; mask: radial-gradient(circle, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); }
+    .finale-title { font: 700 2.1rem/1.15 'Caveat', cursive; color: #ffd166; margin-top: 14px; text-shadow: 0 3px 12px rgba(0,0,0,0.35); opacity: 0; animation: finaleIn 0.8s ease 0.9s forwards; }
+    .finale-sub { font-size: 1.1rem; font-weight: 800; margin-top: 6px; opacity: 0; animation: finaleIn 0.8s ease 1.4s forwards; }
+    .finale-btn { margin-top: 20px; background: #ffd166; color: var(--petrol); border: 0; font-weight: 900; font-size: 1rem; padding: 12px 26px; border-radius: 50px; cursor: pointer; box-shadow: 0 6px 18px rgba(255,209,102,0.4); opacity: 0; animation: finaleIn 0.6s ease 2s forwards; }
+    .finale-btn:hover { transform: translateY(-2px); }
+    .finale-confetti { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; z-index: 1; animation: finaleFall linear forwards; }
+    @keyframes finaleFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    @keyframes finaleSpin { to { transform: rotate(360deg); } }
+    @keyframes finaleIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes finaleFall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+    @media (prefers-reduced-motion: reduce) { .finale-trophy, .finale-glow { animation: none; } .finale-card { transition: none; transform: none; } .finale-confetti { display: none; } }
+
     /* Друк щоденника */
 
     /* Розділи 12–14 */
@@ -3299,12 +3318,69 @@ body {
       });
     }
 
+    // ===== Фінал книжки: після останнього питання 23 розділу =====
+    const FINALE_TROPHY_SVG = `<svg class="finale-trophy" viewBox="0 0 200 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="fgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".35" stop-color="#ffd166"/><stop offset=".7" stop-color="#e0a420"/><stop offset="1" stop-color="#b47a0c"/></linearGradient>
+        <linearGradient id="fgGold2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b47a0c"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#b47a0c"/></linearGradient>
+      </defs>
+      <ellipse cx="100" cy="82" rx="58" ry="72" fill="none" stroke="url(#fgGold)" stroke-width="12"/>
+      <g stroke="#f2c14e" stroke-width="2.2" opacity=".9">
+        <line x1="72" y1="20" x2="72" y2="144"/><line x1="86" y1="12" x2="86" y2="152"/><line x1="100" y1="10" x2="100" y2="154"/><line x1="114" y1="12" x2="114" y2="152"/><line x1="128" y1="20" x2="128" y2="144"/>
+        <line x1="45" y1="46" x2="155" y2="46"/><line x1="42" y1="64" x2="158" y2="64"/><line x1="42" y1="82" x2="158" y2="82"/><line x1="42" y1="100" x2="158" y2="100"/><line x1="45" y1="118" x2="155" y2="118"/>
+      </g>
+      <ellipse cx="100" cy="82" rx="58" ry="72" fill="none" stroke="#fff6d0" stroke-width="2" opacity=".6"/>
+      <path d="M84 150 L94 182 L106 182 L116 150" fill="url(#fgGold)"/>
+      <rect x="92" y="180" width="16" height="52" rx="5" fill="url(#fgGold2)"/>
+      <g stroke="#b47a0c" stroke-width="1.5" opacity=".6"><line x1="92" y1="190" x2="108" y2="196"/><line x1="92" y1="202" x2="108" y2="208"/><line x1="92" y1="214" x2="108" y2="220"/></g>
+      <circle cx="150" cy="36" r="14" fill="#d8f05a" stroke="#fff" stroke-width="2"/>
+      <path d="M138 30 Q150 36 138 44 M162 28 Q150 36 162 44" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M62 236 H138 L130 258 H70 Z" fill="url(#fgGold)"/>
+      <rect x="52" y="258" width="96" height="30" rx="6" fill="#264653" stroke="url(#fgGold)" stroke-width="3"/>
+      <text x="100" y="278" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="900" fill="#ffd166" letter-spacing="0.3" textLength="84" lengthAdjust="spacingAndGlyphs">ПЕРША РАКЕТКА</text>
+      <path d="M58 70 l4 -10 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 Z" fill="#fff" opacity=".85"/>
+    </svg>`;
+
+    function showBookFinale() {
+      if (document.getElementById('bookFinale')) return;
+      const ov = document.createElement('div');
+      ov.className = 'finale'; ov.id = 'bookFinale';
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Цю історію завершено');
+      ov.innerHTML = `<div class="finale-card"><div class="finale-glow"></div>${FINALE_TROPHY_SVG}
+        <div class="finale-title">Цю історію завершено.</div>
+        <div class="finale-sub">Гарних вам наступних історій! 📚✨</div>
+        <button type="button" class="finale-btn">Дякую! 🎾</button></div>`;
+      const colors = ['#ffd166', '#e76f51', '#8ecae6', '#8ac926', '#f4a261', '#ffffff', '#9b6fb3'];
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement('span'); c.className = 'finale-confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+        c.style.setProperty('--rot', (Math.random() * 1080 - 540) + 'deg');
+        c.style.animationDuration = (2.6 + Math.random() * 2.6) + 's';
+        c.style.animationDelay = (Math.random() * 1.6) + 's';
+        if (i % 3 === 0) { c.style.borderRadius = '50%'; c.style.width = c.style.height = '10px'; }
+        ov.appendChild(c);
+      }
+      const close = () => { ov.classList.remove('show'); document.removeEventListener('keydown', onKey); setTimeout(() => ov.remove(), 500); };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      ov.querySelector('.finale-btn').addEventListener('click', close);
+      ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(ov);
+      requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show')));
+      setTimeout(() => ov.querySelector('.finale-btn')?.focus({ preventScroll: true }), 2100);
+    }
+
     function handleQuizAnswer(ch, qIdx, optIdx) {
       if (quizAnswers[ch][qIdx] !== undefined) return;
       quizAnswers[ch][qIdx] = optIdx;
       saveQuizAnswers();
       paintQuestion(ch, qIdx);
       updateQuizState(ch, true);
+      if (ch === 'ch' + MAX_QUIZ_LEVEL && MAX_QUIZ_LEVEL === TOTAL_CHAPTERS && Object.keys(quizAnswers[ch]).length === quizConfig[ch].data.length) {
+        setTimeout(showBookFinale, 700);
+      }
     }
 
     function updateQuizState(ch, justAnswered) {
