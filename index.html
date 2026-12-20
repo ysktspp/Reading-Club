@@ -461,6 +461,39 @@ body {
     @keyframes finaleFall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
     @media (prefers-reduced-motion: reduce) { .finale-trophy, .finale-glow { animation: none; } .finale-card { transition: none; transform: none; } .finale-confetti { display: none; } }
 
+
+    /* Мої думки: рефлексія */
+    .refl-list { display: grid; gap: 14px; }
+    .refl-item { background: linear-gradient(135deg, #fbf8ff, #f3f9fd); border: 1px solid #e3d7ef; border-radius: 16px; padding: 14px; margin-top: 14px; }
+    .refl-list .refl-item { margin-top: 0; }
+    .refl-q { display: flex; gap: 12px; align-items: flex-start; }
+    .refl-q strong { color: var(--petrol); font-size: 1rem; }
+    .refl-q p { font-size: 0.9rem; color: var(--text); margin-top: 3px; }
+    .refl-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #9b6fb3; color: #fff; font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+    .refl-text { width: 100%; resize: vertical; margin-top: 10px; background: #fff; }
+    .refl-foot { text-align: center; font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-top: 14px; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .hero-chip { background: #fff; border: 2px solid var(--border); border-radius: 30px; padding: 6px 14px; font-weight: 700; font-size: 0.88rem; color: var(--petrol); cursor: pointer; transition: all 0.2s; }
+    .hero-chip:hover { border-color: var(--peach); transform: translateY(-1px); }
+    .hero-chip.selected { background: var(--clay); border-color: var(--clay); color: #fff; box-shadow: 0 3px 10px rgba(231,111,81,0.3); }
+    /* Вкладка «Мій відгук» */
+    .nav-btn[data-tab-target="review"]:hover { background: rgba(255, 209, 102, 0.3); }
+    .nav-btn[data-tab-target="review"].active { background: #e0a420; box-shadow: 0 4px 12px rgba(224, 164, 32, 0.35); }
+    .review-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+    .review-form .rv-step { font: 700 1.5rem/1.1 'Caveat', cursive; color: var(--clay); margin: 22px 0 4px; padding-bottom: 4px; border-bottom: 2px dashed #f6dcc9; }
+    .review-form .rv-step:first-child { margin-top: 0; }
+    .rv-text { width: 100%; resize: vertical; }
+    .review-card { position: sticky; top: 90px; background: linear-gradient(170deg, #fffdf6, #fff3e0); border: 3px solid #f2cf75; border-radius: 18px; padding: 20px 18px; text-align: center; box-shadow: 0 12px 28px -16px rgba(196,127,0,0.6); transform: rotate(1.5deg); }
+    .rc-top { font-size: 0.7rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+    .rc-book { font: 900 1.3rem/1.2 'Plus Jakarta Sans', sans-serif; color: var(--petrol); margin-top: 6px; }
+    .rc-stars { font-size: 1.9rem; letter-spacing: 3px; color: #f4b400; margin: 6px 0; }
+    .rc-words { font: 700 1.45rem/1.15 'Caveat', cursive; color: var(--clay); word-break: break-word; }
+    .rc-row { font-size: 0.85rem; color: var(--text); margin-top: 8px; word-break: break-word; }
+    .rc-rec { display: inline-block; margin-top: 12px; font-weight: 900; font-size: 0.85rem; padding: 4px 12px; border-radius: 20px; background: var(--green-soft); color: var(--lime-dark); }
+    .rc-rec:empty { display: none; }
+    .rc-author { font: 700 1.2rem 'Caveat', cursive; color: var(--petrol); margin-top: 12px; }
+    @media (max-width: 820px) { .review-wrap { grid-template-columns: 1fr; } .review-card { position: relative; top: 0; order: -1; transform: none; } }
+
     /* Друк щоденника */
 
     /* Розділи 12–14 */
@@ -827,6 +860,7 @@ body {
         <button class="nav-btn" data-tab-target="quiz">🤔 Вікторина</button>
         <button class="nav-btn" data-tab-target="dictionary">📚 Словник</button>
         <button class="nav-btn" data-tab-target="thoughts">💭 Мої думки</button>
+        <button class="nav-btn" data-tab-target="review">⭐ Мій відгук</button>
         <a href="game.html" class="nav-btn" style="text-decoration: none; display: inline-flex; align-items: center;">🎾 Гра</a>
         <button class="nav-btn" id="installAppBtn" type="button" hidden style="color: var(--clay);">📲 Встановити</button>
       </div>
@@ -1998,7 +2032,7 @@ body {
               <p>У найважчу мить Аліні допомогла татова кричалка <strong>«Перша! Ракетка! Завжди!»</strong>, а після перемоги тато подарував їй маленький золотий кубок у формі ракетки.</p>
               <p style="margin-top: 8px; font-weight: 800; color: var(--clay);">📣 1. Вигадай власну кричалку з трьох слів, яка допоможе тобі зібратися у важку хвилину.</p>
               <p style="margin-top: 6px; font-weight: 800; color: var(--clay);">🏆 2. Уяви, що тобі вручають кубок за твою власну перемогу цього року. За що він? Хто б тобі його вручив?</p>
-              <p style="margin-top: 6px;">📚 3. Це останній розділ! Наостанок напиши короткий відгук про всю книжку.</p>
+              <p style="margin-top: 6px;">📚 А відгук про всю книжку чекає на тебе в окремій вкладці <a href="#" onclick="navigate('review'); return false;" style="color: var(--clay); font-weight: 800;">«⭐ Мій відгук»</a>.</p>
             </div>
           </div>
           <div class="cheer-box">
@@ -2025,15 +2059,6 @@ body {
                 <div class="tr-from" id="trFrom"></div>
               </div>
             </div>
-          </div>
-          <div class="book-review">
-            <div class="br-title">📚 Мій відгук про книжку «Перша ракетка»</div>
-            <label class="tk-label">⭐ Моя оцінка:</label>
-            <div class="br-stars"><button type="button" class="star-btn" data-star="1" aria-label="1 з 5 зірок">★</button><button type="button" class="star-btn" data-star="2" aria-label="2 з 5 зірок">★</button><button type="button" class="star-btn" data-star="3" aria-label="3 з 5 зірок">★</button><button type="button" class="star-btn" data-star="4" aria-label="4 з 5 зірок">★</button><button type="button" class="star-btn" data-star="5" aria-label="5 з 5 зірок">★</button><span class="br-stars-txt" id="brStarsTxt">Натисни на зірочку</span></div>
-              <label class="tk-label" for="ch23_hero">💛 Мій улюблений герой і чому</label>
-              <input type="text" class="form-input" id="ch23_hero" maxlength="100" placeholder="Наприклад: Сєня, бо він…" oninput="syncData('ch23_hero', this.value)">
-              <label class="tk-label" for="ch23_recommend">👉 Кому я пораджу цю книжку</label>
-              <input type="text" class="form-input" id="ch23_recommend" maxlength="100" placeholder="Наприклад: усім, хто любить спорт і музику" oninput="syncData('ch23_recommend', this.value)">
           </div>
           <div class="mood-box">
             <div class="mood-title">Твій настрій після 23 розділу:</div>
@@ -2138,8 +2163,16 @@ body {
               <div class="entry-text" id="diary_ch22"><span class="entry-empty">Твій плакат з'явиться тут після заповнення у "Маршруті"...</span></div>
             </div>
             <div class="entry-card">
-              <h5>🏆 Моя кричалка, мій кубок і відгук (Розділ 23):</h5>
+              <h5>🏆 Моя кричалка і мій кубок (Розділ 23):</h5>
               <div class="entry-text" id="diary_ch23"><span class="entry-empty">Твої записи з'являться тут після заповнення у "Маршруті"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>🪞 Час подумати: книжка і я:</h5>
+              <div class="entry-text" id="diary_refl"><span class="entry-empty">Твої роздуми з'являться тут після заповнення у "Моїх думках"...</span></div>
+            </div>
+            <div class="entry-card">
+              <h5>⭐ Мій відгук про книжку:</h5>
+              <div class="entry-text" id="diary_review"><span class="entry-empty">Твій відгук з'явиться тут після заповнення у вкладці "Мій відгук"...</span></div>
             </div>
             <div class="entry-card">
               <h5>✨ Мої ідеї та роздуми про книгу:</h5>
@@ -2285,6 +2318,29 @@ body {
           <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 «Свічка» або «лоб»</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Високий удар, після якого м'яч летить дугою високо над суперником і падає глибоко в корт.</div></div>
           <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Смеш</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Сильний удар згори по м'ячу, який летить високо, часто у відповідь на «свічку». Таким ударом часто завершують розіграш.</div></div>
           <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Вімблдонський чемпіонат</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Один із найпрестижніших тенісних турнірів світу. Його проводять щороку в Лондоні у червні–липні на трав'яному покритті.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Гейм</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Маленька частина сету. Щоб виграти гейм, треба набрати 4 очки, і при цьому бути попереду суперника щонайменше на 2 очки. Очки в тенісі рахують незвично: 15, 30, 40 — і гейм!</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Матч</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Уся тенісна гра від початку до кінця. Матч складається із сетів: зазвичай перемагає той, хто першим виграє 2 сети.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Спаринг</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Тренувальна гра з партнером. Вона схожа на справжній матч, але результат не йде в залік турніру: це спосіб потренуватися й перевірити себе.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Подача</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Удар, яким починається кожне розіграване очко. Гравець підкидає м'яч і з-за задньої лінії б'є його по діагоналі в поле подачі суперника. На подачу є дві спроби.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Подвійна помилка</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Коли обидві спроби подачі не влучили в потрібне поле. За подвійну помилку очко одразу отримує суперник.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Слайс</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Різаний удар: ракетка ніби «підрізає» м'яч зверху вниз, і він крутиться назад. Такий м'яч летить низько й після відскоку майже не підстрибує, тому його дуже незручно відбивати.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Аут</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">М'яч приземлився за лініями корту. Гравець, який ударив в аут, програє очко.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Сітка</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Натягнута посередині корту сітка, яка ділить його на дві половини. М'яч має перелетіти над нею. Вийти «до сітки» — підбігти ближче до неї, щоб бити м'яч на льоту.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 «Рівно»</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Так суддя оголошує рахунок 40:40 у геймі. Тепер, щоб виграти гейм, комусь треба взяти два очки поспіль.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 «Перевага»</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Після «рівно» один із гравців виграв очко. Якщо він візьме й наступне — гейм його, а якщо програє — знову «рівно».</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 Півфінал і фінал</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Етапи турніру, де той, хто програв, вибуває. У півфіналах грають четверо найсильніших, а двоє переможців півфіналів зустрічаються у фіналі, щоб визначити чемпіона.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎾 «Гейм, сет, матч!»</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Урочиста фраза судді наприкінці гри. Вона означає: останній гейм виграно, а з ним — і сет, і весь матч. Гру завершено!</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Гурт</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Група музикантів, які грають разом. У рок-гурті зазвичай є вокаліст, гітарист, бас-гітарист і барабанщик.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Репетиція</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Спільне заняття, на якому музиканти розучують і відпрацьовують пісні, щоб на концерті все звучало злагоджено.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Медіатор</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Маленька пластинка (найчастіше трикутна), якою смикають або б'ють по струнах гітари замість пальців.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Бас-гітара</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Гітара з товстими струнами (зазвичай їх чотири), яка звучить низько й «гуркітливо». Разом із барабанами вона тримає ритм усієї пісні.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Барабанна установка</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Набір барабанів і тарілок для одного музиканта: великий барабан із педаллю, малий барабан, томи й тарілки. Барабанщик задає ритм усьому гурту.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Вокаліст</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Співак або співачка гурту. Вокаліст співає слова пісні в мікрофон і часто спілкується з публікою під час концерту.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Куплет</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Частина пісні, у якій розповідається історія. У кожному куплеті нові слова, а між куплетами звучить приспів.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Приспів</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Частина пісні, яка повторюється кілька разів з тими самими словами. Її найлегше запам'ятати й підспівувати всім залом!</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Ритм</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Чергування довгих і коротких звуків, наголошених і ненаголошених — ніби «серцебиття» музики. Під ритм хочеться плескати й тупотіти.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Темп</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Швидкість, з якою звучить музика: повільна, помірна чи швидка. Темп може бути як у колискової або як у шаленого рок-хіта.</div></div>
+          <div class="dict-expand-card" onclick="toggleDictCard(this)"><div class="dict-expand-head"><span>🎸 Саундчек</span><span class="dict-arrow">▼</span></div><div class="dict-expand-body">Перевірка звуку перед концертом: музиканти по черзі грають і співають, а звукорежисер налаштовує, щоб усіх було добре чути.</div></div>
         </div>
       </div>
 
@@ -2336,7 +2392,7 @@ body {
         <h3 style="font-size: 1.25rem; color: var(--petrol); margin-bottom: 8px;">💬 Клубна трибуна: Головна тема книги</h3>
         <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">Напиши свої роздуми: про що ця історія для тебе особисто? Чого вона навчає?</p>
         <textarea id="reviewText" oninput="syncData('general_review', this.value)" rows="3" class="form-input" style="width: 100%; resize: vertical;" placeholder="Ця книга вчить мене ніколи не опускати руки, тому що..."></textarea>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;">
+        <div class="tk-two" style="gap: 14px; margin-top: 14px;">
           <div><label style="font-size: 0.85rem; font-weight: 700; color: var(--petrol);">🎸 Назва для рок-гурту Сєні:</label><input type="text" id="bandName" oninput="syncData('band_name', this.value)" class="form-input" style="width: 100%; margin-top: 4px;" placeholder="Твій креативний варіант..."></div>
           <div><label style="font-size: 0.85rem; font-weight: 700; color: var(--petrol);">🎾 Кричалка підтримки для Аліни:</label><input type="text" id="cheerText" oninput="syncData('cheer_slogan', this.value)" class="form-input" style="width: 100%; margin-top: 4px;" placeholder="Слова вболівальників на корті..."></div>
         </div>
@@ -2347,9 +2403,46 @@ body {
       </div>
 
       <div class="card" style="margin-bottom: 20px;">
+        <h3 style="font-size: 1.25rem; color: var(--petrol); margin-bottom: 4px;">🪞 Час подумати: книжка і я</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">Тут немає правильних і неправильних відповідей. Подумай, як історія Сєні та Аліни перегукується з твоїм життям, і напиши кілька речень. Усе зберігається само.</p>
+        <div class="refl-list">
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">1</span><div><strong>🎨 Мрія не має терміну придатності</strong><p>Павло Петрович у дитинстві мріяв малювати, але так і не наважився. Чи є в тебе мрія, яку ти точно не хочеш покинути? Який маленький крок до неї ти можеш зробити вже цього тижня?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_dream" rows="3" maxlength="800" placeholder="Моя мрія — … А цього тижня я…" oninput="syncData('refl_dream', this.value)"></textarea>
+          </div>
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">2</span><div><strong>😰 Коли все залежить від тебе</strong><p>У вирішальній грі Аліна дуже хвилювалася, бо все залежало від неї. Згадай, коли ти сильно хвилювався/-лася (контрольна, виступ, змагання). Що тобі допомогло або що допомогло б?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_nerves" rows="3" maxlength="800" placeholder="Я дуже хвилювався/-лася, коли… Мені допомогло…" oninput="syncData('refl_nerves', this.value)"></textarea>
+          </div>
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">3</span><div><strong>🤝 Друзі, які допомагають мріяти</strong><p>Сєня попросив тренера, щоб Аліна взяла участь у Кубку, а Аліна після нагородження поспішила на концерт хлопців. Як герої підтримували мрії одне одного? А як ти підтримуєш своїх друзів?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_friends" rows="3" maxlength="800" placeholder="Герої підтримували одне одного, коли… А я…" oninput="syncData('refl_friends', this.value)"></textarea>
+          </div>
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">4</span><div><strong>🎤 Команда без сварок</strong><p>Хлопці на репетиціях сварилися через мікрофон, поки не знайшли рішення. Чи бувають суперечки у твоїй команді, класі чи вдома? Як їх можна розв'язати, щоб нікого не образити?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_team" rows="3" maxlength="800" placeholder="Коли ми сперечаємося, можна…" oninput="syncData('refl_team', this.value)"></textarea>
+          </div>
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">5</span><div><strong>💗 Моя група підтримки</strong><p>Тато приїхав, хоч Аліна вже не чекала, а батьки прийшли з плакатом «АЛІНУСЬКО, ВПЕРЕД!». Хто твоя «група підтримки»? Як ці люди показують, що вірять у тебе?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_support" rows="3" maxlength="800" placeholder="Моя група підтримки — це…" oninput="syncData('refl_support', this.value)"></textarea>
+          </div>
+          <div class="refl-item">
+            <div class="refl-q"><span class="refl-num">6</span><div><strong>🌱 Я дорослішаю</strong><p>Наприкінці Аліна попросила маму не називати її Алінуською хоча б при друзях: вона подорослішала. Що змінилося в тобі за цей рік? Що ти тепер умієш або розумієш, чого не вмів/-ла раніше?</p></div></div>
+            <textarea class="form-input refl-text" id="refl_grow" rows="3" maxlength="800" placeholder="За цей рік я навчився/-лася…" oninput="syncData('refl_grow', this.value)"></textarea>
+          </div>
+        </div>
+        <div class="refl-item">
+          <div class="refl-q"><span class="refl-num">7</span><div><strong>🪞 Хто з героїв схожий на мене?</strong><p>Обери героя чи героїню, які тобі найближчі, і напиши, чим саме ви схожі.</p></div></div>
+          <div class="hero-chips"><button type="button" class="hero-chip" data-hero="Сєня">Сєня</button><button type="button" class="hero-chip" data-hero="Аліна">Аліна</button><button type="button" class="hero-chip" data-hero="Ніна">Ніна</button><button type="button" class="hero-chip" data-hero="Міша">Міша</button><button type="button" class="hero-chip" data-hero="Саша">Саша</button><button type="button" class="hero-chip" data-hero="Андрюха">Андрюха</button><button type="button" class="hero-chip" data-hero="Данько">Данько</button><button type="button" class="hero-chip" data-hero="Павло Петрович">Павло Петрович</button><button type="button" class="hero-chip" data-hero="Тренерка Настя">Тренерка Настя</button><button type="button" class="hero-chip" data-hero="Пані Марина">Пані Марина</button><button type="button" class="hero-chip" data-hero="Ден Іванович">Ден Іванович</button></div>
+          <input type="text" class="form-input" id="refl_hero_why" maxlength="200" placeholder="Ми схожі тим, що…" oninput="syncData('refl_hero_why', this.value)">
+        </div>
+        <div class="refl-foot" id="reflDone">Відповідей: 0 з 7</div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
           <div><h3 style="font-size: 1.25rem; color: var(--petrol); margin-bottom: 4px;">🎯 Гра-дилема: «Рішення чемпіона»</h3><p style="font-size: 0.88rem; color: var(--text-muted);">Уяви себе на місці персонажів. Як би вчинив/-ла ти? Обирай свій варіант:</p></div>
-          <div style="font-size: 0.85rem; font-weight: 800; color: var(--clay);" id="dilemmaCounter">Ситуація 1 з 2</div>
+          <div style="font-size: 0.85rem; font-weight: 800; color: var(--clay);" id="dilemmaCounter">Ситуація 1 з 6</div>
         </div>
         <div class="dilemma-box" id="dilemmaBox">
           <div class="dilemma-situation" id="dilemmaSituationText"></div>
@@ -2371,6 +2464,63 @@ body {
         </div>
         <div style="text-align: center; margin-top: 16px;">
           <button class="btn btn-primary" onclick="getRandomResilienceQuote()">🎲 Витягнути нову пораду дня</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. МІЙ ВІДГУК ПРО КНИЖКУ ================= -->
+    <section id="review" class="tab-view">
+      <div class="card" style="text-align: center; margin-bottom: 20px;">
+        <h2 style="font-size: 1.6rem; color: var(--petrol); margin-bottom: 6px;">⭐ Мій відгук про книжку «Перша ракетка»</h2>
+        <p style="font-size: 0.95rem; color: var(--text-muted); max-width: 680px; margin: 0 auto;">Ми дочитали історію Сєні та Аліни до кінця! 🎾🎸 Час оглянутися назад і розповісти, якою ця книжка була для тебе. Відгук складається у листівку праворуч і зберігається в читацькому щоденнику.</p>
+      </div>
+
+      <div class="review-wrap">
+        <div class="card review-form">
+          <div class="rv-step">1. Оціни книжку</div>
+          <div class="br-stars"><button type="button" class="star-btn" data-star="1" aria-label="1 з 5 зірок">★</button><button type="button" class="star-btn" data-star="2" aria-label="2 з 5 зірок">★</button><button type="button" class="star-btn" data-star="3" aria-label="3 з 5 зірок">★</button><button type="button" class="star-btn" data-star="4" aria-label="4 з 5 зірок">★</button><button type="button" class="star-btn" data-star="5" aria-label="5 з 5 зірок">★</button><span class="br-stars-txt" id="brStarsTxt">Натисни на зірочку</span></div>
+          <label class="tk-label" for="review_words">🔤 Три слова, якими я описав(-ла) б цю книжку</label>
+          <input type="text" class="form-input" id="review_words" maxlength="80" placeholder="Наприклад: смішна, дружня, спортивна" oninput="syncData('review_words', this.value)">
+
+          <div class="rv-step">2. Герої та події</div>
+          <label class="tk-label">💛 Мій улюблений герой чи героїня:</label>
+          <div class="hero-chips"><button type="button" class="hero-chip" data-review-hero="Сєня">Сєня</button><button type="button" class="hero-chip" data-review-hero="Аліна">Аліна</button><button type="button" class="hero-chip" data-review-hero="Ніна">Ніна</button><button type="button" class="hero-chip" data-review-hero="Міша">Міша</button><button type="button" class="hero-chip" data-review-hero="Саша">Саша</button><button type="button" class="hero-chip" data-review-hero="Андрюха">Андрюха</button><button type="button" class="hero-chip" data-review-hero="Данько">Данько</button><button type="button" class="hero-chip" data-review-hero="Павло Петрович">Павло Петрович</button><button type="button" class="hero-chip" data-review-hero="Тренерка Настя">Тренерка Настя</button><button type="button" class="hero-chip" data-review-hero="Пані Марина">Пані Марина</button><button type="button" class="hero-chip" data-review-hero="Ден Іванович">Ден Іванович</button></div>
+            <label class="tk-label" for="review_hero_why">🤔 Чому саме цей герой?</label>
+            <textarea class="form-input rv-text" id="review_hero_why" rows="2" maxlength="400" placeholder="Він/вона мені подобається, бо…" oninput="syncData('review_hero_why', this.value)"></textarea>
+            <label class="tk-label" for="review_moment">🎬 Найяскравіший момент книжки</label>
+            <textarea class="form-input rv-text" id="review_moment" rows="2" maxlength="400" placeholder="Мені найбільше запам'ятався момент, коли…" oninput="syncData('review_moment', this.value)"></textarea>
+            <label class="tk-label" for="review_surprise">😮 Що мене здивувало або розсмішило</label>
+            <textarea class="form-input rv-text" id="review_surprise" rows="2" maxlength="400" placeholder="Мене здивувало, що…" oninput="syncData('review_surprise', this.value)"></textarea>
+
+          <div class="rv-step">3. Книжка і я</div>
+            <label class="tk-label" for="review_lesson">🌱 Чого навчила мене ця історія</label>
+            <textarea class="form-input rv-text" id="review_lesson" rows="3" maxlength="400" placeholder="Ця книжка навчила мене…" oninput="syncData('review_lesson', this.value)"></textarea>
+            <label class="tk-label" for="review_change">✍️ Якби я був(-ла) автором, я б змінив(-ла) або додав(-ла)…</label>
+            <textarea class="form-input rv-text" id="review_change" rows="2" maxlength="400" placeholder="Я б додав(-ла) розділ про…" oninput="syncData('review_change', this.value)"></textarea>
+            <label class="tk-label" for="review_author">💌 Що я хочу сказати авторові книжки</label>
+            <textarea class="form-input rv-text" id="review_author" rows="2" maxlength="400" placeholder="Дякую за…" oninput="syncData('review_author', this.value)"></textarea>
+
+          <div class="rv-step">4. Порада іншим читачам</div>
+          <label class="tk-label">👍 Чи пораджу я цю книжку?</label>
+          <div class="hero-chips">
+            <button type="button" class="hero-chip" data-recommend="yes">👍 Так, обов'язково!</button>
+            <button type="button" class="hero-chip" data-recommend="maybe">🤔 Можливо</button>
+            <button type="button" class="hero-chip" data-recommend="no">👎 Ні</button>
+          </div>
+            <label class="tk-label" for="review_recommend">👉 Кому саме і чому</label>
+            <textarea class="form-input rv-text" id="review_recommend" rows="2" maxlength="400" placeholder="Я пораджу її тим, хто любить…" oninput="syncData('review_recommend', this.value)"></textarea>
+          <div class="refl-foot" id="reviewDone">Заповнено: 0 з 10</div>
+        </div>
+
+        <div class="review-card" aria-live="polite">
+          <div class="rc-top">📚 Відгук читача</div>
+          <div class="rc-book">«Перша ракетка»</div>
+          <div class="rc-stars" id="rcStars">☆☆☆☆☆</div>
+          <div class="rc-words" id="rcWords">три слова про книжку</div>
+          <div class="rc-row" id="rcHero"></div>
+          <div class="rc-row" id="rcMoment"></div>
+          <div class="rc-rec" id="rcRec"></div>
+          <div class="rc-author" id="rcAuthor">— читач(-ка) клубу</div>
         </div>
       </div>
     </section>
@@ -2488,7 +2638,8 @@ body {
       ch15_band: '', ch15_logo: '', ch15_logo_desc: '', ch15_date: '', ch15_place: '', ch15_slogan: '', ch16_letter: '', ch16_sign: '',
       ch17_t1: '', ch17_t2: '', ch17_t3: '', ch17_t4: '', ch17_t5: '',
       ch18_d1: '', ch18_d2: '', ch18_d3: '', ch18_d4: '', ch18_d5: '', ch18_d6: '', ch18_d7: '', ch18_icons: '',
-      ch19_name: '', ch19_taste: '', ch19_icon: '', ch19_motto: '', ch19_for: '', ch20_to: '', ch20_taught: '', ch20_thanks: '', ch20_sign: '', ch21_who: '', ch21_what: '', ch21_secret: '', ch21_react: '', ch22_for: '', ch22_text: '', ch22_color: '', ch22_icon: '', ch22_rhythm: '', ch23_c1: '', ch23_c2: '', ch23_c3: '', ch23_cup_for: '', ch23_cup_from: '', ch23_stars: '', ch23_hero: '', ch23_recommend: '',
+      ch19_name: '', ch19_taste: '', ch19_icon: '', ch19_motto: '', ch19_for: '', ch20_to: '', ch20_taught: '', ch20_thanks: '', ch20_sign: '', ch21_who: '', ch21_what: '', ch21_secret: '', ch21_react: '', ch22_for: '', ch22_text: '', ch22_color: '', ch22_icon: '', ch22_rhythm: '', ch23_c1: '', ch23_c2: '', ch23_c3: '', ch23_cup_for: '', ch23_cup_from: '', 
+      refl_dream: '', refl_nerves: '', refl_friends: '', refl_team: '', refl_support: '', refl_grow: '', refl_hero: '', refl_hero_why: '', review_stars: '', review_words: '', review_hero: '', review_hero_why: '', review_moment: '', review_surprise: '', review_lesson: '', review_change: '', review_author: '', review_rec: '', review_recommend: '',
       quiz_unlocked: 1, poll_choice: ''
     };
     const DIARY_DEFAULTS = Object.assign({}, diaryData);
@@ -2787,9 +2938,37 @@ body {
         document.getElementById('trFor').textContent = t(diaryData.ch23_cup_for) ? `за ${t(diaryData.ch23_cup_for).replace(/^за\s+/i, '')}` : 'за…';
         document.getElementById('trFrom').textContent = t(diaryData.ch23_cup_from) ? `🤝 вручає: ${t(diaryData.ch23_cup_from)}` : '';
         document.getElementById('trName').textContent = t(diaryData.student_name) ? `Кубок: ${t(diaryData.student_name)}` : 'Моя перемога';
-        const st = Number(diaryData.ch23_stars) || 0;
-        document.querySelectorAll('[data-star]').forEach(b => b.classList.toggle('on', Number(b.dataset.star) <= st));
-        document.getElementById('brStarsTxt').textContent = st ? `${st} з 5 — ${STAR_WORDS[st]}` : 'Натисни на зірочку';
+      }
+      renderThoughtsAndReview();
+    }
+
+    const REC_LABELS = { yes: '👍 Раджу всім!', maybe: '🤔 Раджу не всім', no: '👎 Не раджу' };
+    const REFL_EXPORT_TITLES = {"refl_dream": "Мрія не має терміну придатності", "refl_nerves": "Коли все залежить від тебе", "refl_friends": "Друзі, які допомагають мріяти", "refl_team": "Команда без сварок", "refl_support": "Моя група підтримки", "refl_grow": "Я дорослішаю"};
+    const REFL_KEYS = ['refl_dream', 'refl_nerves', 'refl_friends', 'refl_team', 'refl_support', 'refl_grow'];
+    function renderThoughtsAndReview() {
+      const t = (v) => (v || '').trim();
+      const rd = document.getElementById('reflDone');
+      if (rd) {
+        const n = REFL_KEYS.filter(k => t(diaryData[k])).length + (diaryData.refl_hero ? 1 : 0);
+        rd.textContent = n === 7 ? 'Усі 7 відповідей готові! Дякуємо за щирість 💜' : `Відповідей: ${n} з 7`;
+        document.querySelectorAll('[data-hero]').forEach(b => b.classList.toggle('selected', b.dataset.hero === diaryData.refl_hero));
+      }
+      const st = Number(diaryData.review_stars) || 0;
+      document.querySelectorAll('[data-star]').forEach(b => b.classList.toggle('on', Number(b.dataset.star) <= st));
+      const bst = document.getElementById('brStarsTxt');
+      if (bst) bst.textContent = st ? `${st} з 5 — ${STAR_WORDS[st]}` : 'Натисни на зірочку';
+      document.querySelectorAll('[data-review-hero]').forEach(b => b.classList.toggle('selected', b.dataset.reviewHero === diaryData.review_hero));
+      document.querySelectorAll('[data-recommend]').forEach(b => b.classList.toggle('selected', b.dataset.recommend === diaryData.review_rec));
+      const rcStars = document.getElementById('rcStars');
+      if (rcStars) {
+        rcStars.textContent = '★'.repeat(st) + '☆'.repeat(5 - st);
+        document.getElementById('rcWords').textContent = t(diaryData.review_words) || 'три слова про книжку';
+        document.getElementById('rcHero').textContent = diaryData.review_hero ? `💛 Улюблений герой: ${diaryData.review_hero}` : '';
+        document.getElementById('rcMoment').textContent = t(diaryData.review_moment) ? `🎬 ${t(diaryData.review_moment)}` : '';
+        document.getElementById('rcRec').textContent = REC_LABELS[diaryData.review_rec] || '';
+        document.getElementById('rcAuthor').textContent = '— ' + (t(diaryData.student_name) || 'читач(-ка) клубу');
+        const n = [st, t(diaryData.review_words), diaryData.review_hero, t(diaryData.review_hero_why), t(diaryData.review_moment), t(diaryData.review_surprise), t(diaryData.review_lesson), t(diaryData.review_change), t(diaryData.review_author), diaryData.review_rec || t(diaryData.review_recommend)].filter(Boolean).length;
+        document.getElementById('reviewDone').textContent = n === 10 ? 'Відгук готовий! Ти справжній критик 🌟' : `Заповнено: ${n} з 10`;
       }
     }
 
@@ -3011,13 +3190,9 @@ body {
         tt(diaryData.ch22_rhythm) && `🎯 Мій ритм: ${escapeHtml(tt(diaryData.ch22_rhythm))}`
       ], 'Твій плакат з\'явиться тут після заповнення у "Маршруті"...');
       const cheer23 = [1, 2, 3].map(i => tt(diaryData['ch23_c' + i]).replace(/[!.,]+$/, '')).filter(Boolean);
-      const st23 = Number(diaryData.ch23_stars) || 0;
       fillEntry('diary_ch23', [
         cheer23.length && `📣 <strong>${escapeHtml(cheer23.map(w => w + '!').join(' '))}</strong>`,
-        tt(diaryData.ch23_cup_for) && `🏆 Мій кубок: ${escapeHtml(tt(diaryData.ch23_cup_for))}${tt(diaryData.ch23_cup_from) ? ' (вручає: ' + escapeHtml(tt(diaryData.ch23_cup_from)) + ')' : ''}`,
-        st23 && `⭐ Оцінка книжки: ${'★'.repeat(st23)}${'☆'.repeat(5 - st23)}`,
-        tt(diaryData.ch23_hero) && `💛 Улюблений герой: ${escapeHtml(tt(diaryData.ch23_hero))}`,
-        tt(diaryData.ch23_recommend) && `👉 Пораджу: ${escapeHtml(tt(diaryData.ch23_recommend))}`
+        tt(diaryData.ch23_cup_for) && `🏆 Мій кубок: ${escapeHtml(tt(diaryData.ch23_cup_for))}${tt(diaryData.ch23_cup_from) ? ' (вручає: ' + escapeHtml(tt(diaryData.ch23_cup_from)) + ')' : ''}`
       ], 'Твої записи з\'являться тут після заповнення у "Маршруті"...');
 
       const d11 = document.getElementById('diary_ch11');
@@ -3029,6 +3204,23 @@ body {
           : '<span class="entry-empty">Результати опитування з\'являться тут після голосування у "Маршруті"...</span>';
       }
 
+      const REFL_TITLES = {"refl_dream": "🎨 Мрія не має терміну придатності", "refl_nerves": "😰 Коли все залежить від тебе", "refl_friends": "🤝 Друзі, які допомагають мріяти", "refl_team": "🎤 Команда без сварок", "refl_support": "💗 Моя група підтримки", "refl_grow": "🌱 Я дорослішаю"};
+      fillEntry('diary_refl', [
+        ...REFL_KEYS.map(k => tt(diaryData[k]) && `<strong>${REFL_TITLES[k]}</strong><br>${escapeHtml(tt(diaryData[k])).replace(/\n/g, '<br>')}`),
+        (diaryData.refl_hero || tt(diaryData.refl_hero_why)) && `<strong>🪞 Хто з героїв схожий на мене:</strong> ${escapeHtml([diaryData.refl_hero, tt(diaryData.refl_hero_why)].filter(Boolean).join(' — '))}`
+      ], 'Твої роздуми з\'являться тут після заповнення у "Моїх думках"...');
+      const stR = Number(diaryData.review_stars) || 0;
+      fillEntry('diary_review', [
+        stR && `⭐ Оцінка: ${'★'.repeat(stR)}${'☆'.repeat(5 - stR)}`,
+        tt(diaryData.review_words) && `🔤 Три слова: ${escapeHtml(tt(diaryData.review_words))}`,
+        (diaryData.review_hero || tt(diaryData.review_hero_why)) && `💛 Улюблений герой: ${escapeHtml([diaryData.review_hero, tt(diaryData.review_hero_why)].filter(Boolean).join(' — '))}`,
+        tt(diaryData.review_moment) && `🎬 Найяскравіший момент: ${escapeHtml(tt(diaryData.review_moment))}`,
+        tt(diaryData.review_surprise) && `😮 Мене здивувало: ${escapeHtml(tt(diaryData.review_surprise))}`,
+        tt(diaryData.review_lesson) && `🌱 Книжка навчила мене: ${escapeHtml(tt(diaryData.review_lesson))}`,
+        tt(diaryData.review_change) && `✍️ Я б змінив(-ла): ${escapeHtml(tt(diaryData.review_change))}`,
+        tt(diaryData.review_author) && `💌 Авторові: ${escapeHtml(tt(diaryData.review_author))}`,
+        (diaryData.review_rec || tt(diaryData.review_recommend)) && `👉 ${escapeHtml([REC_LABELS[diaryData.review_rec], tt(diaryData.review_recommend)].filter(Boolean).join(' — '))}`
+      ], 'Твій відгук з\'явиться тут після заповнення у вкладці "Мій відгук"...');
       const dt = document.getElementById('diary_thoughts');
       if (dt) {
         const thoughts = [];
@@ -3525,7 +3717,10 @@ body {
       { id: 'w1', text: 'Ейс', cat: 'tennis' }, { id: 'w2', text: 'Риф', cat: 'music' },
       { id: 'w3', text: 'Тай-брейк', cat: 'tennis' }, { id: 'w4', text: 'Соло', cat: 'music' },
       { id: 'w5', text: 'Сет', cat: 'tennis' }, { id: 'w6', text: 'Акорд', cat: 'music' },
-      { id: 'w7', text: 'Подвійна помилка', cat: 'tennis' }, { id: 'w8', text: 'Медіатор', cat: 'music' }
+      { id: 'w7', text: 'Подвійна помилка', cat: 'tennis' }, { id: 'w8', text: 'Медіатор', cat: 'music' },
+      { id: 'w9', text: 'Слайс', cat: 'tennis' }, { id: 'w10', text: 'Приспів', cat: 'music' },
+      { id: 'w11', text: 'Гейм', cat: 'tennis' }, { id: 'w12', text: 'Бас-гітара', cat: 'music' },
+      { id: 'w13', text: 'Аут', cat: 'tennis' }, { id: 'w14', text: 'Саундчек', cat: 'music' }
     ];
 
     let wordsInPool = [...initialWords]; let tennisColumnWords = []; let musicColumnWords = []; let selectedWordObj = null;
@@ -3635,6 +3830,38 @@ body {
           { text: "Б) Запропоную зіграти у повільному темпі кілька разів разом і підбадьорю.", reaction: "«Браво! Сєня вчинив би саме так: терпіння, усмішка і спільний драйв творять дива!» ⚡" },
           { text: "В) Спростити партію, щоб усім було комфортно зіграти без помилок.", reaction: "«Гнучке командне рішення! Краще зіграти простіше, але з щирим вогником у серці!» 🔥" }
         ]
+      },
+      {
+        id: 3, situation: "🎤 Ситуація 3: На репетиції всі хочуть співати в один мікрофон. Замість пісні виходить суперечка, а до концерту лишається кілька днів. Що ти запропонуєш?",
+        options: [
+          { text: "А) Заберу мікрофон собі — я ж співаю найкраще!", reaction: "«Так суперечка тільки розгориться. Гурт звучить, коли кожен відчуває, що його чують.» 🎤" },
+          { text: "Б) Запропоную по черзі співати куплети, а приспів — усім разом.", reaction: "«Чудове командне рішення! Так кожен має свою мить на сцені, а приспів звучить потужно.» 🎶" },
+          { text: "В) Пошукаю, де взяти ще мікрофони, як це зробив Міша.", reaction: "«Кмітливо! Інколи суперечку найкраще розв'язує проста практична ідея.» 🥁" }
+        ]
+      },
+      {
+        id: 4, situation: "😰 Ситуація 4: Вирішальна гра, рахунок рівний, усе залежить від тебе. Суперниця б'є незручні удари, і ти поспішаєш та помиляєшся. Що робити?",
+        options: [
+          { text: "А) Бити ще швидше й сильніше, щоб швидше закінчити.", reaction: "«Поспіх — найкращий друг помилок. Згадай пораду тренера Аліни.» 🎾" },
+          { text: "Б) Зупинитися на мить, глибоко вдихнути й грати у своєму ритмі.", reaction: "«Саме так! Не підлаштовуйся під чужий темп — грай свою гру, як порадив Павло Петрович.» 🎯" },
+          { text: "В) Згадати слова підтримки рідних і повірити в себе.", reaction: "«Влучно! Аліні в найважчу мить допомогла татова кричалка «Перша! Ракетка! Завжди!».» 📣" }
+        ]
+      },
+      {
+        id: 5, situation: "😳 Ситуація 5: Мама при твоїх друзях називає тебе дитячим пестливим ім'ям. Тобі ніяково. Як учиниш?",
+        options: [
+          { text: "А) Голосно огризнуся при всіх.", reaction: "«Мама образиться, а друзі запам'ятають саме сварку. Є спокійніший шлях.» 🙈" },
+          { text: "Б) Пізніше наодинці спокійно попрошу так не робити при друзях.", reaction: "«По-дорослому! Саме так зробила Аліна — і мама її зрозуміла.» 💛" },
+          { text: "В) Посміюся разом з усіма — це ж по-доброму.", reaction: "«Теж варіант, якщо тобі справді не прикро. Головне — щоб тобі було комфортно.» 😊" }
+        ]
+      },
+      {
+        id: 6, situation: "🏆 Ситуація 6: Ти щойно виграв/-ла турнір, а в цей самий час у друзів починається їхній перший концерт. Що обереш?",
+        options: [
+          { text: "А) Залишуся святкувати — це ж мій день!", reaction: "«Твою радість легко зрозуміти. Але подумай, як почуватимуться друзі, які так на тебе чекали.» 🤔" },
+          { text: "Б) Попрошу дорослих допомогти мені встигнути на концерт.", reaction: "«Справжня дружба! Аліна так і зробила — тренерка Настя підвезла її до хлопців.» 🎸" },
+          { text: "В) Напишу друзям, що не встигну, і побажаю успіху.", reaction: "«Чесно й тепло. А потім обов'язково розпитай, як усе пройшло!» 📱" }
+        ]
       }
     ];
 
@@ -3655,7 +3882,7 @@ body {
       const fb = document.getElementById('dilemmaFeedback'); if (fb) { fb.style.display = 'block'; fb.innerHTML = `<strong>Коментар клубу:</strong> ${reaction}`; }
     }
 
-    function nextDilemma() { if (currentDilemmaIdx < dilemmasData.length - 1) { currentDilemmaIdx++; renderDilemma(); } else { showToast('Ти пройшов/-ла всі доступні ситуації! Нові додаватимуться з новими розділами 🎾'); } }
+    function nextDilemma() { if (currentDilemmaIdx < dilemmasData.length - 1) { currentDilemmaIdx++; renderDilemma(); } else { showToast('Ти пройшов/-ла всі ситуації! Справжнє рішення чемпіона 🏆'); } }
     function prevDilemma() { if (currentDilemmaIdx > 0) { currentDilemmaIdx--; renderDilemma(); } }
 
     const resilienceQuotes = [
@@ -3791,13 +4018,26 @@ ${diaryData.ch20_thanks || 'Не заповнено'}${diaryData.ch20_sign ? '\n
 - Що допомагає грати у своєму ритмі: ${diaryData.ch22_rhythm || '-'}
 Настрій: ${diaryData.ch22_mood || 'Не відзначено'}
 
-[РОЗДІЛ 23. МОЯ КРИЧАЛКА, МІЙ КУБОК І ВІДГУК ПРО КНИЖКУ]
+[РОЗДІЛ 23. МОЯ КРИЧАЛКА І МІЙ КУБОК]
 - Кричалка: ${[1, 2, 3].map(i => (diaryData['ch23_c' + i] || '').trim().replace(/[!.,]+$/, '')).filter(Boolean).map(w => w + '!').join(' ') || 'Не заповнено'}
 - Мій кубок: ${diaryData.ch23_cup_for || '-'}${diaryData.ch23_cup_from ? ' (вручає: ' + diaryData.ch23_cup_from + ')' : ''}
-- Оцінка книжки: ${Number(diaryData.ch23_stars) ? '★'.repeat(Number(diaryData.ch23_stars)) + '☆'.repeat(5 - Number(diaryData.ch23_stars)) : '-'}
-- Улюблений герой: ${diaryData.ch23_hero || '-'}
-- Кому пораджу: ${diaryData.ch23_recommend || '-'}
 Настрій: ${diaryData.ch23_mood || 'Не відзначено'}
+
+[ЧАС ПОДУМАТИ: КНИЖКА І Я]
+${REFL_KEYS.map(k => `${REFL_EXPORT_TITLES[k]}\n${diaryData[k] || '-'}`).join('\n\n')}
+
+Хто з героїв схожий на мене: ${[diaryData.refl_hero, diaryData.refl_hero_why].filter(Boolean).join(' — ') || '-'}
+
+[МІЙ ВІДГУК ПРО КНИЖКУ]
+- Оцінка: ${Number(diaryData.review_stars) ? '★'.repeat(Number(diaryData.review_stars)) + '☆'.repeat(5 - Number(diaryData.review_stars)) : '-'}
+- Три слова про книжку: ${diaryData.review_words || '-'}
+- Улюблений герой: ${[diaryData.review_hero, diaryData.review_hero_why].filter(Boolean).join(' — ') || '-'}
+- Найяскравіший момент: ${diaryData.review_moment || '-'}
+- Що мене здивувало: ${diaryData.review_surprise || '-'}
+- Чого навчила мене книжка: ${diaryData.review_lesson || '-'}
+- Якби я був(-ла) автором: ${diaryData.review_change || '-'}
+- Що я хочу сказати авторові: ${diaryData.review_author || '-'}
+- Чи пораджу: ${[REC_LABELS[diaryData.review_rec], diaryData.review_recommend].filter(Boolean).join(' — ') || '-'}
 
 [МОЇ ДУМКИ ТА ТВОРЧІСТЬ]
 - Головна думка: ${diaryData.general_review || 'Не заповнено'}
@@ -3886,7 +4126,7 @@ ${EXPORT_MARKER}${payload}
       ch15_band: 'ch15_band', ch15_logo_desc: 'ch15_logo_desc', ch15_date: 'ch15_date', ch15_place: 'ch15_place', ch15_slogan: 'ch15_slogan', ch16_letter: 'ch16_letter', ch16_sign: 'ch16_sign',
       ch17_t1: 'ch17_t1', ch17_t2: 'ch17_t2', ch17_t3: 'ch17_t3', ch17_t4: 'ch17_t4', ch17_t5: 'ch17_t5',
       ch18_d1: 'ch18_d1', ch18_d2: 'ch18_d2', ch18_d3: 'ch18_d3', ch18_d4: 'ch18_d4', ch18_d5: 'ch18_d5', ch18_d6: 'ch18_d6', ch18_d7: 'ch18_d7',
-      ch19_name: 'ch19_name', ch19_taste: 'ch19_taste', ch19_motto: 'ch19_motto', ch19_for: 'ch19_for', ch20_to: 'ch20_to', ch20_taught: 'ch20_taught', ch20_thanks: 'ch20_thanks', ch20_sign: 'ch20_sign', ch21_who: 'ch21_who', ch21_what: 'ch21_what', ch21_secret: 'ch21_secret', ch22_for: 'ch22_for', ch22_text: 'ch22_text', ch22_rhythm: 'ch22_rhythm', ch23_c1: 'ch23_c1', ch23_c2: 'ch23_c2', ch23_c3: 'ch23_c3', ch23_cup_for: 'ch23_cup_for', ch23_cup_from: 'ch23_cup_from', ch23_hero: 'ch23_hero', ch23_recommend: 'ch23_recommend'
+      ch19_name: 'ch19_name', ch19_taste: 'ch19_taste', ch19_motto: 'ch19_motto', ch19_for: 'ch19_for', ch20_to: 'ch20_to', ch20_taught: 'ch20_taught', ch20_thanks: 'ch20_thanks', ch20_sign: 'ch20_sign', ch21_who: 'ch21_who', ch21_what: 'ch21_what', ch21_secret: 'ch21_secret', ch22_for: 'ch22_for', ch22_text: 'ch22_text', ch22_rhythm: 'ch22_rhythm', ch23_c1: 'ch23_c1', ch23_c2: 'ch23_c2', ch23_c3: 'ch23_c3', ch23_cup_for: 'ch23_cup_for', ch23_cup_from: 'ch23_cup_from', refl_dream: 'refl_dream', refl_nerves: 'refl_nerves', refl_friends: 'refl_friends', refl_team: 'refl_team', refl_support: 'refl_support', refl_grow: 'refl_grow', refl_hero_why: 'refl_hero_why', review_words: 'review_words', review_hero_why: 'review_hero_why', review_moment: 'review_moment', review_surprise: 'review_surprise', review_lesson: 'review_lesson', review_change: 'review_change', review_author: 'review_author', review_recommend: 'review_recommend'
     };
 
     function loadSavedData() {
@@ -3895,6 +4135,10 @@ ${EXPORT_MARKER}${payload}
       const savedDiary = lsGet('persha_raketka_diary');
       if (savedDiary) {
         try { const parsed = JSON.parse(savedDiary); if (parsed && typeof parsed === 'object') Object.assign(diaryData, parsed); } catch (e) {}
+        [['ch23_stars', 'review_stars'], ['ch23_hero', 'review_hero_why'], ['ch23_recommend', 'review_recommend']].forEach(([o, n]) => {
+          if (typeof diaryData[o] === 'string' && diaryData[o] && !diaryData[n]) diaryData[n] = diaryData[o];
+          delete diaryData[o];
+        });
         const ql = Number(diaryData.quiz_unlocked); diaryData.quiz_unlocked = Number.isInteger(ql) ? Math.max(1, Math.min(MAX_QUIZ_LEVEL, ql)) : 1;
       }
       loadQuizAnswers();
@@ -3945,6 +4189,15 @@ ${EXPORT_MARKER}${payload}
         });
       });
 
+      document.querySelectorAll('[data-hero]').forEach(btn => {
+        btn.addEventListener('click', function() { syncData('refl_hero', diaryData.refl_hero === this.dataset.hero ? '' : this.dataset.hero); });
+      });
+      document.querySelectorAll('[data-review-hero]').forEach(btn => {
+        btn.addEventListener('click', function() { syncData('review_hero', diaryData.review_hero === this.dataset.reviewHero ? '' : this.dataset.reviewHero); });
+      });
+      document.querySelectorAll('[data-recommend]').forEach(btn => {
+        btn.addEventListener('click', function() { syncData('review_rec', this.dataset.recommend); });
+      });
       document.querySelectorAll('[data-candy]').forEach(btn => {
         btn.addEventListener('click', function() { syncData('ch19_icon', this.dataset.candy); });
       });
@@ -3958,7 +4211,7 @@ ${EXPORT_MARKER}${payload}
         btn.addEventListener('click', function() { syncData('ch22_icon', this.dataset.pemoji); });
       });
       document.querySelectorAll('[data-star]').forEach(btn => {
-        btn.addEventListener('click', function() { syncData('ch23_stars', this.dataset.star); });
+        btn.addEventListener('click', function() { syncData('review_stars', this.dataset.star); });
       });
 
       document.querySelectorAll('[data-tal-emoji]').forEach(btn => {
